@@ -793,6 +793,111 @@
   .welcome .werr{color:var(--red);font-weight:700;font-size:13px;text-align:center;min-height:16px}
 
   .pc-det{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px;line-height:1.3}
+
+  /* ---------- MÉNAGE (liste de tâches pour la femme de ménage) ---------- */
+  .tab.active.t-menage{background:linear-gradient(135deg,#d5f7f1,#a5eadf)}
+  #view-menage,#mnShareSheet{--mn:#14b8a6;--mn-d:#0d9488;--mn-soft:hsl(172 70% 94%);--mn-ink:#0f766e}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #view-menage, :root:not([data-theme="light"]) #mnShareSheet{--mn-soft:hsl(172 35% 17%);--mn-ink:#5eead4} }
+  :root[data-theme="dark"] #view-menage, :root[data-theme="dark"] #mnShareSheet{--mn-soft:hsl(172 35% 17%);--mn-ink:#5eead4}
+  /* clavier ouvert sur l'onglet Ménage : la barre d'onglets et le + ne cachent pas la saisie */
+  html.kb-open:has(#view-menage.active) .tabs, html.kb-open:has(#view-menage.active) .fab{display:none}
+  .mn-new{width:100%;margin:14px 0 4px;padding:16px;border-radius:18px;border:2.5px dashed var(--mn);
+    background:var(--mn-soft);color:var(--mn-ink);font-weight:800;font-size:16px;cursor:pointer}
+  .mn-new:active{transform:scale(.98)}
+  .mn-sec{display:flex;align-items:center;gap:8px;margin:20px 2px 8px;font-weight:800;font-size:15px}
+  .mn-sec .n{background:var(--line);color:var(--muted);font-size:12px;font-weight:800;padding:2px 8px;border-radius:20px}
+  .mn-sec .mn-sec-r{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .mn-card{width:100%;display:flex;align-items:center;gap:12px;background:var(--card);border:none;border-radius:18px;
+    box-shadow:var(--shadow-s);padding:12px 14px;margin-top:10px;text-align:left;color:var(--ink);cursor:pointer;min-height:64px}
+  .mn-card:active{transform:scale(.98)}
+  .mn-card.past{opacity:.78}
+  .mn-cal{width:48px;flex:none;border-radius:14px;overflow:hidden;text-align:center;background:var(--mn-soft);box-shadow:inset 0 0 0 1.5px var(--line)}
+  .mn-cal small{display:block;background:var(--mn);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.6px;padding:2px 0;text-transform:uppercase}
+  .mn-cal b{display:block;font-size:20px;font-weight:800;padding:3px 0 4px;color:var(--mn-ink)}
+  .mn-cm{flex:1;min-width:0}
+  .mn-cm b{display:block;font-size:16px;font-weight:800}
+  .mn-cm small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden}
+  .mn-cm small span:last-child{overflow:hidden;text-overflow:ellipsis}
+  .mn-st{flex:none;font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px;white-space:nowrap}
+  .mn-st.draft{background:var(--line);color:var(--muted)}
+  .mn-st.ready{background:var(--mn-soft);color:var(--mn-ink)}
+  .mn-st.sent{background:hsl(145 70% 92%);color:var(--green-d)}
+  :root[data-theme="dark"] .mn-st.sent{background:hsl(145 40% 20%)}
+  @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .mn-st.sent{background:hsl(145 40% 20%)}}
+  .mn-chev{flex:none;color:var(--muted);font-size:20px;font-weight:800}
+  /* fiche d'une liste */
+  .mn-date{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;box-shadow:var(--shadow-s);
+    padding:12px 14px;margin-top:12px;position:relative;cursor:pointer}
+  .mn-date .mn-cal{width:52px}
+  .mn-date-t{flex:1;min-width:0}
+  .mn-date-t small{display:block;font-size:12.5px;color:var(--muted);font-weight:800}
+  .mn-date-t b{display:block;font-size:16.5px;font-weight:800;margin-top:1px}
+  /* le vrai champ date couvre toute la carte (invisible) : toucher la carte ouvre le calendrier de l'iPhone */
+  .mn-date input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:none;margin:0;padding:0;cursor:pointer;font-size:16px;z-index:2}
+  .mn-date-c{flex:none;font-size:13px;font-weight:800;color:var(--mn-ink);background:var(--mn-soft);padding:7px 11px;border-radius:20px}
+  .mn-list{display:flex;flex-direction:column}
+  .mn-row{display:flex;align-items:flex-start;gap:4px;background:var(--card);border-radius:16px;box-shadow:var(--shadow-s);
+    margin-bottom:8px;padding:4px 4px 4px 0;position:relative}
+  .mn-row.dragging{z-index:6;box-shadow:0 14px 30px rgba(0,0,0,.28);transform:scale(1.02)}
+  .mn-drag{flex:none;width:40px;min-height:44px;align-self:stretch;display:flex;align-items:center;justify-content:center;color:var(--muted);
+    font-size:19px;cursor:grab;touch-action:none;opacity:.6;letter-spacing:-2px}
+  .mn-tx{flex:1;min-width:0;border:none;background:none;color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;
+    line-height:1.35;padding:11px 6px;resize:none;outline:none;border-radius:10px;overflow:hidden;min-height:44px}
+  .mn-tx:focus{background:var(--field);box-shadow:inset 0 0 0 2px var(--mn)}
+  .mn-x{flex:none;width:44px;height:44px;border:none;background:none;color:var(--muted);font-size:15px;cursor:pointer;border-radius:12px}
+  .mn-x:active{background:var(--line)}
+  .mn-add{display:flex;gap:8px;align-items:flex-end}
+  .mn-add textarea{flex:1;min-width:0;border:2.5px solid var(--line);border-radius:16px;padding:12px 14px;font-size:16px;font-family:inherit;
+    font-weight:700;background:var(--field);color:var(--ink);outline:none;resize:none;line-height:1.35;min-height:50px;overflow:hidden}
+  .mn-add textarea:focus{border-color:var(--mn)}
+  .mn-add button{flex:none;width:50px;height:50px;border:none;border-radius:16px;background:var(--mn);color:#fff;font-size:24px;font-weight:800;cursor:pointer}
+  .mn-add button:active{transform:scale(.94)}
+  .mn-idees{margin:12px 2px 2px}
+  .mn-idees .qh{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:8px}
+  .mn-idees .chip{font-size:13.5px;padding:7px 11px;color:var(--ink);min-height:38px}
+  #mnTrSec{scroll-margin-top:170px}
+  .mn-go{width:100%;margin-top:18px;padding:16px;border:none;border-radius:18px;cursor:pointer;font-weight:800;font-size:17px;color:#fff;
+    background:linear-gradient(135deg,#2dd4bf,var(--mn-d));box-shadow:0 8px 20px rgba(20,184,166,.35);min-height:56px}
+  .mn-go:active{transform:scale(.98)}
+  .mn-go[disabled]{opacity:.75;cursor:wait}
+  .mn-go small{display:block;font-size:12px;font-weight:700;opacity:.9;margin-top:2px}
+  .mn-note{font-size:13px;color:var(--muted);font-weight:700;margin:8px 4px 0;line-height:1.4}
+  .mn-note.warn{color:var(--orange)}
+  .mn-tr{background:var(--card);border-radius:16px;box-shadow:var(--shadow-s);margin-bottom:8px;padding:9px 12px 6px;border-left:4px solid var(--mn)}
+  .mn-tr.stale{border-left-color:var(--orange)}
+  .mn-tr.empty{border-left-color:var(--line)}
+  .mn-tr-fr{display:block;font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.3}
+  .mn-tr textarea{width:100%;border:none;background:none;color:var(--ink);font-family:inherit;font-size:16.5px;font-weight:800;line-height:1.35;
+    padding:6px 4px;margin:2px -4px 0;resize:none;outline:none;border-radius:10px;overflow:hidden;min-height:40px}
+  .mn-tr textarea:focus{background:var(--field);box-shadow:inset 0 0 0 2px var(--mn)}
+  .mn-tr-w{display:none;font-size:12px;font-weight:800;color:var(--orange);padding:0 0 4px}
+  .mn-tr.stale .mn-tr-w{display:block}
+  .mn-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .mn-share{min-height:58px;border:none;border-radius:18px;cursor:pointer;font-weight:800;font-size:18px;color:#fff;
+    background:linear-gradient(135deg,#34d399,#10b981);box-shadow:0 8px 20px rgba(16,185,129,.35)}
+  .mn-share:active{transform:scale(.98)}
+  .mn-actions .btn-sec{min-height:50px}
+  .mn-foot{display:flex;gap:8px;margin-top:22px}
+  .mn-foot .small-btn{flex:1}
+  /* fenêtre Partager */
+  .mn-sh-prev{display:flex;align-items:center;gap:12px;background:var(--mn-soft);border-radius:16px;padding:12px 14px}
+  .mn-sh-prev .pdf{width:40px;height:48px;flex:none;border-radius:8px;background:#fff;box-shadow:var(--shadow-s);display:grid;place-items:center;
+    font-size:11px;font-weight:800;color:#e0453a;border-top:6px solid var(--mn)}
+  .mn-sh-prev b{display:block;font-size:16px;color:var(--ink)}
+  .mn-sh-prev small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:2px}
+  .mn-sh-lab{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:18px 2px 8px}
+  .mn-sh-btn{width:100%;display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:var(--chip);color:var(--ink);
+    border-radius:16px;padding:10px 12px;margin-bottom:8px;text-align:left;cursor:pointer;min-height:60px}
+  .mn-sh-btn:active{transform:scale(.98)}
+  .mn-sh-btn .ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--line)}
+  .mn-sh-btn .ic svg{width:22px;height:22px;fill:#fff}
+  .mn-sh-btn b{display:block;font-size:16px;font-weight:800}
+  .mn-sh-btn small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:1px}
+  .mn-sh-btn.main{border-color:transparent;background:linear-gradient(135deg,#34d399,#10b981);color:#fff}
+  .mn-sh-btn.main small{color:rgba(255,255,255,.9)}
+  .mn-sh-btn.main .ic{background:rgba(255,255,255,.22)}
+  .mn-sh-btn .ic.wa{background:#25d366}
+  .mn-sh-btn .ic.sms{background:#34c759}
 </style>
 </head>
 <body>
@@ -828,6 +933,7 @@
     <div class="view" id="view-shop"></div>
     <div class="view" id="view-film"></div>
     <div class="view" id="view-move"></div>
+    <div class="view" id="view-menage"></div>
   </main>
 </div>
 
@@ -837,6 +943,7 @@
   <button class="tab t-todo active" data-tab="todo"><span class="ic">✅</span>À faire</button>
   <button class="tab t-shop" data-tab="shop"><span class="ic">🛒</span>Courses</button>
   <button class="tab t-film" data-tab="film"><span class="ic">🎬</span>Films</button>
+  <button class="tab t-menage" data-tab="menage"><span class="ic">🧹</span>Ménage</button>
   <button class="tab t-move" data-tab="move" style="display:none"><span class="ic">📦</span>Cartons</button>
 </div></div>
 
@@ -1054,6 +1161,24 @@
   <div class="grab"></div>
   <h3 id="moveTitle">Déplacer</h3>
   <div class="cat-pick" id="movePick"></div>
+</div>
+
+<!-- fenêtre Partager (Ménage) -->
+<div class="sheet-bg" id="mnShareBg"></div>
+<div class="sheet" id="mnShareSheet">
+  <button class="sheet-x" id="mnShareX" aria-label="Fermer">✕</button>
+  <div class="grab"></div>
+  <div class="sheet-body">
+    <h3>📤 Partager la liste</h3>
+    <div class="mn-sh-prev"><span class="pdf">PDF</span><span><b>Cleaning Tasks</b><small id="mnShInfo"></small></span></div>
+    <div class="mn-sh-lab">Le PDF</div>
+    <button class="mn-sh-btn main" id="mnShNative"><span class="ic">📤</span><span><b>Envoyer le PDF</b><small>WhatsApp, Messages, Mail… choisis l'appli dans le menu</small></span></button>
+    <button class="mn-sh-btn" id="mnShDl"><span class="ic">⬇️</span><span><b>Télécharger le PDF</b><small>L'ouvrir ou l'enregistrer sur cet appareil</small></span></button>
+    <div class="mn-sh-lab">En message texte</div>
+    <button class="mn-sh-btn" id="mnShWa"><span class="ic wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm5.6 13.7c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></span><span><b>WhatsApp</b><small>La liste en anglais, prête à envoyer</small></span></button>
+    <button class="mn-sh-btn" id="mnShSms"><span class="ic sms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 2.5 1.4 4.8 3.7 6.3L5 21l4-2.1c1 .3 2 .4 3 .4 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg></span><span><b>SMS</b><small>La liste en anglais par message</small></span></button>
+    <p class="mn-note" id="mnShHint"></p>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1462,6 +1587,7 @@ function load(){
     if(typeof d.moveOn!=='boolean') d.moveOn = false; // module déménagement (off par défaut)
     if(!d.rooms) d.rooms = clone(DEFAULT_ROOMS);
     if(!d.cartons) d.cartons = [];
+    if(!Array.isArray(d.menage)) d.menage = []; // listes de ménage
     return d;
   } }catch(e){}
   return sampleState();
@@ -1496,6 +1622,7 @@ function sampleState(){
     moveOn:false,
     rooms:clone(DEFAULT_ROOMS),
     cartons:[],
+    menage:[],
     history:{},
     catLearn:{},
   };;
@@ -1565,7 +1692,7 @@ function playDing(){
 
 /* Rendu ciblé : seul l'onglet visible est redessiné ; les autres sont marqués « à refaire »
    et redessinés quand on y revient (avant, chaque action redessinait les 5 onglets). */
-const VIEWS = { todo:()=>renderTodo(), shop:()=>renderShop(), film:()=>renderFilms(), move:()=>renderMove() };
+const VIEWS = { todo:()=>renderTodo(), shop:()=>renderShop(), film:()=>renderFilms(), move:()=>renderMove(), menage:()=>renderMenage() };
 let dirtyViews = new Set();
 function renderView(t){ if(!VIEWS[t]) return; VIEWS[t](); dirtyViews.delete(t); }
 function paint(){
@@ -1656,7 +1783,7 @@ function renderTodo(){
 function goBackTodo(){ todoCat=null; paint(); renderProgress(); }
 function updateTopBack(){
   const b=document.getElementById('topBack'); if(!b) return;
-  b.style.display = (tab==='todo' && todoCat) ? 'grid' : 'none';
+  b.style.display = ((tab==='todo' && todoCat) || (tab==='menage' && mnOpen)) ? 'grid' : 'none';
 }
 function rowTodo(t){
   const over = t.due && !t.done && t.due < Date.now();
@@ -2021,6 +2148,413 @@ async function exportCartonsPDF(){
   if(!shared){ try{ doc.save('demenagement-cartons.pdf'); toast('PDF téléchargé 📄'); }catch(e){ toast('Impossible de générer le PDF'); } }
 }
 
+/* ---------- MÉNAGE : liste de tâches pour la femme de ménage (traduite en anglais, PDF partagé) ----------
+   S.menage = [{ id, date:'AAAA-MM-JJ', taches:[{id, fr, en, enDe}], ts, maj, envoye }]
+   en = traduction anglaise (modifiable à la main) ; enDe = texte français dont elle vient (≠ fr → à retraduire) ;
+   envoye = date du dernier partage (remis à zéro dès que la liste change). Traduction : fonction serveur
+   zeste-menage-traduction (comptes connectés). PDF : jsPDF, déjà chargé à la demande pour les cartons. */
+var mnOpen = null;          // liste ouverte (null = écran des listes) — « var » : lu par updateTopBack dès le 1er affichage
+var mnBusy = false;         // traduction en cours
+var mnManuel = {};          // listes dont la traduction automatique a échoué → cases à remplir à la main
+var mnFichier = null;       // PDF préparé à l'ouverture de « Partager » (l'iPhone exige un partage immédiat au toucher)
+var mnSaveT = null, mnIdeesVues = [];
+const MN_MAX = 60;
+const MN_IDEES = ['Passer l\'aspirateur','Laver les sols','Faire la poussière','Nettoyer la salle de bain','Nettoyer les toilettes',
+  'Nettoyer la cuisine','Changer les draps','Repasser le linge','Nettoyer les vitres','Vider les poubelles','Nettoyer le frigo',
+  'Nettoyer le four','Ranger le salon','Lancer une machine'];
+const MN_MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const MN_EN_JOURS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MN_EN_MOIS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MN_ETATS = { draft:'✏️ Brouillon', ready:'🇬🇧 Traduite', sent:'📤 Envoyée' };
+
+function mnListes(){ if(!Array.isArray(S.menage)) S.menage = []; return S.menage; }
+function mnCur(){ return mnOpen ? (mnListes().find(l=>l.id===mnOpen) || null) : null; }
+function mnDateObj(iso){ return isISODate(iso) ? new Date(iso+'T12:00:00') : null; }
+function mnDateTxt(iso){ const d=mnDateObj(iso); if(!d) return 'Date à choisir'; const j=d.toLocaleDateString('fr-FR',{weekday:'long'}); return j.charAt(0).toUpperCase()+j.slice(1)+' '+frDate(iso); }
+function mnDateEn(iso){ const d=mnDateObj(iso); return d ? MN_EN_JOURS[d.getDay()]+' '+d.getDate()+' '+MN_EN_MOIS[d.getMonth()]+' '+d.getFullYear() : ''; }
+function mnCal(iso){ const d=mnDateObj(iso); return `<span class="mn-cal"><small>${d?MN_MOIS[d.getMonth()]:'date'}</small><b>${d?d.getDate():'?'}</b></span>`; }
+function mnCle(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim(); }
+function mnAJour(x){ return !!(x.en && x.en.trim() && x.enDe===x.fr); }
+function mnEtat(L){ const t=L.taches||[]; if(!t.length || !t.every(mnAJour)) return 'draft'; return L.envoye ? 'sent' : 'ready'; }
+function mnTouch(L){ L.maj = Date.now(); L.envoye = null; }
+function mnSaveBientot(){ clearTimeout(mnSaveT); mnSaveT = setTimeout(()=>{ save(); renderProgress(); }, 250); }
+function mnTaille(ta){ if(!ta) return; ta.style.height='auto'; if(ta.scrollHeight) ta.style.height = ta.scrollHeight+'px'; }
+
+function renderMenage(){
+  const el = document.getElementById('view-menage'); if(!el) return;
+  const L = mnCur(); if(mnOpen && !L) mnOpen = null;
+  if(L) return renderMenageListe(el, L);
+  const all = mnListes(), today = todayISO();
+  let h = `<button class="mn-new" id="mnNew">＋ Nouvelle liste de ménage</button>`;
+  const list = all.filter(l => !searchQ || matchQ(mnDateTxt(l.date)) || (l.taches||[]).some(x=>matchQ(x.fr)||matchQ(x.en)));
+  if(!all.length) h += emptyState('🧹','Aucune liste de ménage','Écris les tâches en français : elles sont traduites en anglais et envoyées en PDF ✨');
+  else if(!list.length) h += emptyState('🔍','Rien trouvé','Aucune liste ne contient ça');
+  else {
+    const avenir = list.filter(l=>!isISODate(l.date) || l.date>=today).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
+    const passees = list.filter(l=>isISODate(l.date) && l.date<today).sort((a,b)=>b.date.localeCompare(a.date));
+    if(avenir.length) h += `<div class="mn-sec">📅 À venir <span class="n">${avenir.length}</span></div>` + avenir.map(l=>mnCarte(l,false)).join('');
+    if(passees.length) h += `<div class="mn-sec">🗂️ Historique <span class="n">${passees.length}</span></div>` + passees.map(l=>mnCarte(l,true)).join('');
+  }
+  el.innerHTML = h;
+  el.querySelector('#mnNew').onclick = mnNouvelle;
+  el.querySelectorAll('[data-mnopen]').forEach(b=> b.onclick = ()=> mnOuvrir(b.dataset.mnopen));
+}
+function mnCarte(l, past){
+  const t = l.taches||[], st = mnEtat(l);
+  const apercu = t.slice(0,3).map(x=>x.fr).join(', ') + (t.length>3 ? '…' : '');
+  return `<button class="mn-card ${past?'past':''}" data-mnopen="${l.id}">${mnCal(l.date)}
+    <span class="mn-cm"><b>${esc(mnDateTxt(l.date))}</b><small><span class="mn-st ${st}">${MN_ETATS[st]}</span><span>${t.length} tâche${t.length>1?'s':''}${apercu?' · '+esc(apercu):''}</span></small></span>
+    <span class="mn-chev">›</span></button>`;
+}
+
+function renderMenageListe(el, L){
+  if(!(window.jspdf && window.jspdf.jsPDF)) loadJsPDF().catch(()=>{});   // prêt pour le PDF
+  const t = L.taches, aTraduire = t.filter(x=>!mnAJour(x)).length;
+  const traduction = t.length && (t.some(x=>x.en) || mnManuel[L.id]);
+  let h = `<label class="mn-date">${mnCal(L.date)}<span class="mn-date-t"><small>📅 Ménage prévu le</small><b>${esc(mnDateTxt(L.date))}</b></span>
+    <span class="mn-date-c">Changer</span><input type="date" id="mnDate" value="${isISODate(L.date)?L.date:''}" aria-label="Date du ménage"></label>`;
+  h += `<div class="mn-sec">🇫🇷 Tâches <span class="n">${t.length}</span>${t.length>1?'<span class="mn-sec-r">⠿ glisser pour réordonner</span>':''}</div>`;
+  h += `<div class="mn-list" id="mnList">` + t.map(x=>`<div class="mn-row" data-tid="${x.id}"><span class="mn-drag" data-mndrag aria-label="Déplacer">⠿</span><textarea class="mn-tx" rows="1" maxlength="300" data-fr="${x.id}" enterkeyhint="done" autocapitalize="sentences" aria-label="Tâche">${esc(x.fr)}</textarea><button class="mn-x" data-mndel="${x.id}" aria-label="Supprimer la tâche">✕</button></div>`).join('') + `</div>`;
+  if(t.length < MN_MAX){
+    h += `<div class="mn-add"><textarea id="mnAdd" rows="1" maxlength="300" placeholder="${t.length?'Ajouter une tâche…':'Ex : Passer l&#39;aspirateur dans le salon'}" enterkeyhint="enter" autocapitalize="sentences" aria-label="Nouvelle tâche"></textarea><button id="mnAddBtn" aria-label="Ajouter la tâche">＋</button></div>`;
+    mnIdeesVues = mnIdees(L);
+    if(mnIdeesVues.length) h += `<div class="mn-idees"><div class="qh">💡 Ajout rapide</div><div class="chips">${mnIdeesVues.map((x,i)=>`<button class="chip" data-mnidee="${i}">＋ ${esc(x)}</button>`).join('')}</div></div>`;
+  } else h += `<p class="mn-note warn">Maximum ${MN_MAX} tâches par liste.</p>`;
+  if(t.length){
+    const sous = mnBusy ? '' : !traduction ? 'Traduction automatique en anglais' : aTraduire ? `${aTraduire} tâche${aTraduire>1?'s':''} à traduire` : 'Tout est traduit ✓ · toucher pour tout retraduire';
+    h += `<button class="mn-go" id="mnGo" ${mnBusy?'disabled':''}>${mnBusy?'⏳ Traduction en cours…':'✨ Valider et traduire'}${sous?`<small>${sous}</small>`:''}</button>`;
+  }
+  if(traduction){
+    h += `<div class="mn-sec" id="mnTrSec">🇬🇧 Traduction anglaise</div>`;
+    h += t.some(x=>!x.en) && mnManuel[L.id]
+      ? `<p class="mn-note warn">Traduction automatique indisponible pour le moment : réessaie, ou écris la traduction toi-même dans les cases vides.</p>`
+      : `<p class="mn-note">Relis et corrige si besoin : c'est ce texte qui sera dans le PDF.</p>`;
+    h += t.map(x=>`<div class="mn-tr ${mnClasseTr(x)}" data-tr="${x.id}"><span class="mn-tr-fr">🇫🇷 ${esc(x.fr)}</span><textarea rows="1" maxlength="500" data-en="${x.id}" placeholder="Traduction en anglais…" enterkeyhint="done" autocapitalize="sentences" lang="en" aria-label="Traduction anglaise">${esc(x.en||'')}</textarea><span class="mn-tr-w">⚠️ Tâche modifiée : touche « Valider et traduire » pour mettre à jour</span></div>`).join('');
+    h += `<div class="mn-actions"><button class="mn-share" id="mnShare">📤 Partager</button><button class="btn-sec" id="mnDl">⬇️ Télécharger le PDF</button></div>`;
+  }
+  h += `<div class="mn-foot">${t.length?'<button class="small-btn" id="mnDup">🔁 Réutiliser</button>':''}<button class="small-btn danger" id="mnDel">🗑️ Supprimer la liste</button></div>`;
+  el.innerHTML = h;
+  el.querySelectorAll('textarea').forEach(mnTaille);
+  mnBind(el, L);
+}
+function mnClasseTr(x){ return !(x.en||'').trim() ? 'empty' : (x.enDe!==x.fr ? 'stale' : ''); }
+// idées d'ajout rapide : d'abord les tâches des listes précédentes (les plus fréquentes), puis les classiques
+function mnIdees(L){
+  const freq = {}, lib = {};
+  mnListes().forEach(l=>{ if(l.id!==L.id) (l.taches||[]).forEach(x=>{ const k=mnCle(x.fr); if(!k) return; freq[k]=(freq[k]||0)+1; if(!lib[k]) lib[k]=x.fr.trim(); }); });
+  const vus = new Set(L.taches.map(x=>mnCle(x.fr))), out = [];
+  [...Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).map(k=>lib[k]), ...MN_IDEES].forEach(x=>{
+    const k = mnCle(x); if(k && !vus.has(k) && out.length<12){ vus.add(k); out.push(x); }
+  });
+  return out;
+}
+function mnBind(el, L){
+  const dt = el.querySelector('#mnDate');
+  dt.addEventListener('click', ()=>{ try{ dt.showPicker && dt.showPicker(); }catch(e){} });
+  dt.addEventListener('change', ()=>{ const M=mnCur(); if(!M) return; if(isISODate(dt.value)){ M.date = dt.value; mnTouch(M); render(); } });
+  // tâches en français : modifiées directement dans la liste
+  el.querySelectorAll('[data-fr]').forEach(ta=>{
+    ta.addEventListener('input', ()=>{
+      const M=mnCur(); const x = M && M.taches.find(y=>y.id===ta.dataset.fr); if(!x) return;
+      if(/\n/.test(ta.value)) ta.value = ta.value.replace(/\s*\n+\s*/g,' ');
+      x.fr = ta.value.trim(); mnTouch(M); mnTaille(ta); mnMajTr(x); mnSaveBientot();
+    });
+    ta.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); ta.blur(); } });
+    ta.addEventListener('blur', ()=>{
+      const M=mnCur(); const x = M && M.taches.find(y=>y.id===ta.dataset.fr); if(!x) return;
+      if(!x.fr) mnSupprimerTache(x.id); else { clearTimeout(mnSaveT); save(); renderProgress(); }
+    });
+  });
+  // traduction : une correction à la main compte comme à jour
+  el.querySelectorAll('[data-en]').forEach(ta=>{
+    ta.addEventListener('input', ()=>{
+      const M=mnCur(); const x = M && M.taches.find(y=>y.id===ta.dataset.en); if(!x) return;
+      if(/\n/.test(ta.value)) ta.value = ta.value.replace(/\s*\n+\s*/g,' ');
+      x.en = ta.value; x.enDe = x.fr; mnTouch(M); mnTaille(ta); mnMajTr(x); mnSaveBientot();
+    });
+    ta.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); ta.blur(); } });
+    ta.addEventListener('blur', ()=>{ const M=mnCur(); const x = M && M.taches.find(y=>y.id===ta.dataset.en); if(x){ x.en = (x.en||'').trim(); } clearTimeout(mnSaveT); save(); renderProgress(); });
+  });
+  el.querySelectorAll('[data-mndel]').forEach(b=> b.onclick = ()=> mnSupprimerTache(b.dataset.mndel));
+  const add = el.querySelector('#mnAdd');
+  if(add){
+    const valider = ()=>{ if(mnAjouter(add.value)){ const a=document.getElementById('mnAdd'); if(a){ a.focus(); a.scrollIntoView({block:'center'}); } } };
+    add.addEventListener('input', ()=> mnTaille(add));
+    add.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); valider(); } });
+    el.querySelector('#mnAddBtn').onclick = ()=>{ if(!add.value.trim()){ add.focus(); return; } valider(); };
+  }
+  el.querySelectorAll('[data-mnidee]').forEach(b=> b.onclick = ()=> mnAjouter(mnIdeesVues[+b.dataset.mnidee]));
+  const go = el.querySelector('#mnGo'); if(go) go.onclick = mnTraduire;
+  const sh = el.querySelector('#mnShare'); if(sh) sh.onclick = mnOuvrirPartage;
+  const dl = el.querySelector('#mnDl'); if(dl) dl.onclick = async ()=>{ const M=mnCur(); if(!M || !mnVerifPret(M)) return; const f = await mnPreparerPdf(M); if(f){ mnTelecharger(f); mnMarquerEnvoye(M); } };
+  const dup = el.querySelector('#mnDup'); if(dup) dup.onclick = mnReutiliser;
+  el.querySelector('#mnDel').onclick = mnSupprimerListe;
+  mnBindDrag(el);
+}
+// met à jour la carte de traduction d'une tâche sans redessiner l'écran (le clavier reste ouvert)
+function mnMajTr(x){
+  const c = document.querySelector('#view-menage [data-tr="'+x.id+'"]'); if(!c) return;
+  c.className = 'mn-tr '+mnClasseTr(x);
+  const fr = c.querySelector('.mn-tr-fr'); if(fr) fr.textContent = '🇫🇷 '+x.fr;
+}
+function mnAjouter(txt){
+  const L = mnCur(); if(!L) return 0;
+  const lignes = String(txt||'').split(/\n+/)
+    .map(s=>s.replace(/^\s*(?:[-–•*·▪☐☑✔✅]+|\d+\s*[.)-])\s*/,'').replace(/\s+/g,' ').trim().slice(0,300)).filter(Boolean);
+  if(!lignes.length) return 0;
+  const place = MN_MAX - L.taches.length;
+  if(place<=0){ toast('Maximum '+MN_MAX+' tâches par liste'); return 0; }
+  lignes.slice(0,place).forEach(fr=> L.taches.push({ id:id(), fr: fr.charAt(0).toUpperCase()+fr.slice(1), en:'', enDe:'' }));
+  if(lignes.length>place) toast('Maximum '+MN_MAX+' tâches : '+(lignes.length-place)+' non ajoutée(s)');
+  mnTouch(L); render();
+  return Math.min(place, lignes.length);
+}
+function mnSupprimerTache(tid){
+  const L = mnCur(); if(!L) return;
+  const i = L.taches.findIndex(x=>x.id===tid); if(i<0) return;
+  const x = L.taches.splice(i,1)[0]; mnTouch(L); render();
+  if(!x.fr) return;   // tâche vidée au clavier : rien à restaurer
+  showSnack('🗑️ « '+x.fr+' » supprimée', ()=>{ const M=mnListes().find(l=>l.id===L.id); if(!M) return; M.taches.splice(Math.min(i,M.taches.length),0,x); mnTouch(M); render(); toast('Restauré ↩︎'); });
+  if(navigator.vibrate) navigator.vibrate(15);
+}
+function mnBindDrag(el){
+  const list = el.querySelector('#mnList'); if(!list) return;
+  list.querySelectorAll('[data-mndrag]').forEach(hd=> hd.addEventListener('pointerdown', e=>{
+    e.preventDefault();
+    if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    const row = hd.closest('.mn-row'); row.classList.add('dragging');
+    try{ hd.setPointerCapture(e.pointerId); }catch(_){}
+    const move = ev=>{
+      const after = [...list.children].filter(n=>n!==row).find(s=>{ const r=s.getBoundingClientRect(); return ev.clientY < r.top + r.height/2; });
+      if(after) list.insertBefore(row, after); else list.appendChild(row);
+    };
+    const up = ()=>{
+      hd.removeEventListener('pointermove',move); hd.removeEventListener('pointerup',up); hd.removeEventListener('pointercancel',up);
+      row.classList.remove('dragging');
+      const M = mnCur(); if(!M) return;
+      const par = {}; M.taches.forEach(x=>{ par[x.id]=x; });
+      const nv = [...list.children].map(n=>par[n.dataset.tid]).filter(Boolean);
+      if(nv.length!==M.taches.length){ render(); return; }
+      if(nv.map(x=>x.id).join()!==M.taches.map(x=>x.id).join()){ M.taches = nv; mnTouch(M); render(); }
+    };
+    hd.addEventListener('pointermove',move); hd.addEventListener('pointerup',up); hd.addEventListener('pointercancel',up);
+  }));
+}
+function mnNouvelle(){
+  const L = { id:id(), date:todayISO(), taches:[], ts:Date.now(), maj:Date.now(), envoye:null };
+  mnListes().unshift(L); mnOpen = L.id; render(); window.scrollTo(0,0);
+  const a = document.getElementById('mnAdd'); if(a) a.focus();
+}
+function mnOuvrir(lid){ mnOpen = lid; paint(); window.scrollTo(0,0); }
+// retour à l'écran des listes ; une liste restée vide n'est pas gardée
+function mnFermer(){
+  const L = mnCur(); mnOpen = null;
+  if(L && !L.taches.length){ S.menage = mnListes().filter(l=>l!==L); render(); } else paint();
+  window.scrollTo(0,0);
+}
+function mnFab(){
+  if(!mnCur()) return mnNouvelle();
+  const a = document.getElementById('mnAdd'); if(a){ a.focus(); a.scrollIntoView({block:'center', behavior:'smooth'}); }
+}
+function mnReutiliser(){
+  const L = mnCur(); if(!L) return;
+  const N = { id:id(), date:todayISO(), taches:L.taches.map(x=>({ id:id(), fr:x.fr, en:x.en, enDe:x.enDe })), ts:Date.now(), maj:Date.now(), envoye:null };
+  mnListes().unshift(N); mnOpen = N.id; render(); window.scrollTo(0,0);
+  toast('🔁 Nouvelle liste créée : choisis la date 📅', 2600);
+}
+function mnSupprimerListe(){
+  const L = mnCur(); if(!L) return;
+  if(L.taches.length && !confirm('Supprimer la liste du '+mnDateTxt(L.date)+' ('+L.taches.length+' tâche'+(L.taches.length>1?'s':'')+') ?')) return;
+  const i = mnListes().indexOf(L); S.menage.splice(i,1); mnOpen = null; render(); window.scrollTo(0,0);
+  if(L.taches.length) showSnack('🗑️ Liste supprimée', ()=>{ S.menage.splice(Math.min(i,S.menage.length),0,L); render(); toast('Restauré ↩︎'); });
+}
+function renderProgressMenage(){
+  const L = mnCur(), T = document.getElementById('progTitle'), D = document.getElementById('progSub');
+  const pctDe = l=>{ const t=l.taches||[]; return t.length ? Math.round(t.filter(mnAJour).length/t.length*100) : 0; };
+  let pct = 0;
+  if(L){
+    pct = pctDe(L); T.textContent = '🧹 '+mnDateTxt(L.date);
+    D.textContent = L.taches.length ? MN_ETATS[mnEtat(L)]+' · '+L.taches.length+' tâche'+(L.taches.length>1?'s':'') : 'Ajoute tes tâches';
+  } else {
+    const all = mnListes(), next = all.filter(l=>isISODate(l.date) && l.date>=todayISO()).sort((a,b)=>a.date.localeCompare(b.date))[0];
+    T.textContent = '🧹 Ménage';
+    D.textContent = next ? 'Prochain : '+mnDateTxt(next.date) : all.length ? all.length+' liste'+(all.length>1?'s':'')+' enregistrée'+(all.length>1?'s':'') : 'Aucune liste';
+    if(next) pct = pctDe(next);
+  }
+  document.getElementById('ring').style.setProperty('--p', pct+'%');
+  document.getElementById('ringtxt').textContent = pct+'%';
+  if(typeof updateTopBack==='function') updateTopBack();
+}
+
+/* ----- « Valider et traduire » ----- */
+async function mnTraduire(){
+  if(mnBusy) return;
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();   // enregistre la saisie en cours
+  const L = mnCur(); if(!L) return;
+  if(!L.taches.length){ toast('Ajoute d\'abord des tâches 🙂'); return; }
+  let todo = L.taches.filter(x=>!mnAJour(x));
+  if(!todo.length){
+    if(!confirm('Tout est déjà traduit. Tout retraduire ? Tes corrections seront remplacées.')) return;
+    todo = L.taches.slice();
+  }
+  if(!cloud.on || !cloud.sb){ mnManuel[L.id] = true; paint(); toast('🔒 Connecte-toi (⚙️ Réglages) pour la traduction automatique', 3500); return; }
+  if(navigator.onLine===false){ toast('📡 Hors ligne : la traduction a besoin d\'internet', 3000); return; }
+  mnBusy = true; paint();
+  let items = null, err = '';
+  try{
+    const sess = await cloud.sb.auth.getSession();
+    const jeton = sess && sess.data && sess.data.session ? sess.data.session.access_token : SB_KEY;
+    const r = await fetch(SB_URL+'/functions/v1/zeste-menage-traduction', {
+      method:'POST', headers:{ 'Content-Type':'application/json', 'apikey':SB_KEY, 'Authorization':'Bearer '+jeton },
+      body: JSON.stringify({ taches: todo.map(x=>({ id:x.id, fr:x.fr })) })
+    });
+    if(r.status===401) err = 'connexion';
+    else if(!r.ok) err = 'indispo';
+    else { const j = await r.json(); items = Array.isArray(j.items) ? j.items : null; if(!items) err = 'indispo'; }
+  }catch(e){ err = 'reseau'; }
+  mnBusy = false;
+  const M = mnListes().find(l=>l.id===L.id);
+  if(!M){ paint(); return; }
+  if(items){
+    const envoye = new Map(todo.map(x=>[x.id, x.fr]));
+    items.forEach(it=>{
+      const x = M.taches.find(y=>y.id===it.id);
+      if(x && it.en && x.fr===envoye.get(x.id)){ x.en = String(it.en); x.enDe = x.fr; }   // tâche retouchée pendant l'attente : reste à retraduire
+    });
+    delete mnManuel[M.id]; mnTouch(M); render();
+    toast('🇬🇧 Traduit ! Relis puis partage', 2600);
+    if(tab==='menage' && mnOpen===M.id) setTimeout(()=>{ const s=document.getElementById('mnTrSec'); if(s) s.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+  } else {
+    mnManuel[M.id] = true; paint();
+    toast(err==='connexion' ? '🔒 Reconnecte-toi (⚙️ Réglages) pour traduire'
+      : err==='reseau' ? '📡 Connexion impossible : réessaie, ou écris la traduction toi-même'
+      : '🤖 Traduction indisponible : réessaie, ou écris-la toi-même', 3800);
+  }
+}
+
+/* ----- PDF « Cleaning Tasks » (format allongé, pensé pour être lu sur un téléphone) ----- */
+// polices standard du PDF : alphabet latin seulement → guillemets typographiques simplifiés, emoji retirés
+function mnPdfTxt(s){
+  return String(s||'').replace(/[‘’ʼ]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...')
+    .replace(/œ/g,'oe').replace(/Œ/g,'OE').replace(/[^\x20-\x7E\xA0-\xFF]/g,'').replace(/\s+/g,' ').trim();
+}
+function mnPdf(L){
+  const { jsPDF } = window.jspdf;
+  const W = 110, M = 11, TX = M + 10, TW = W - TX - M, LH = 6.2, GAP = 5.4, Y0 = 62, FS = 13.5;
+  const taches = L.taches.map(x=>mnPdfTxt(x.en)).filter(Boolean);
+  const mes = new jsPDF({ unit:'mm', format:[W, 200], orientation:'portrait' });
+  mes.setFont('helvetica','normal'); mes.setFontSize(FS);
+  const blocs = taches.map(t=>mes.splitTextToSize(t, TW));
+  const fin = Y0 + blocs.reduce((s,b)=>s + b.length*LH + GAP, 0) - GAP;
+  const H = Math.max(196, fin + 30);
+  const doc = new jsPDF({ unit:'mm', format:[W, H], orientation:'portrait' });
+  doc.setProperties({ title:'Cleaning Tasks' });
+  // en-tête : bandeau turquoise très clair + touche décorative
+  doc.setFillColor(236, 252, 248); doc.rect(0, 0, W, 48, 'F');
+  doc.setFillColor(204, 245, 236); doc.circle(W - 6, 4, 22, 'F');
+  doc.setFillColor(20, 184, 166); doc.rect(0, 0, W, 2.2, 'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(13, 148, 136);
+  doc.text('HOUSEKEEPING', M, 14, { charSpace: 0.9 });
+  doc.setFontSize(26); doc.setTextColor(17, 24, 39);
+  doc.text('Cleaning Tasks', M, 25.5);
+  // date dans une pastille
+  const dateEn = mnPdfTxt(mnDateEn(L.date));
+  doc.setFontSize(10.5);
+  const dw = doc.getTextWidth(dateEn) + 10;
+  doc.setFillColor(255, 255, 255); doc.setDrawColor(167, 230, 219); doc.setLineWidth(0.3);
+  doc.roundedRect(M, 31, dw, 8, 4, 4, 'FD');
+  doc.setFillColor(20, 184, 166); doc.circle(M + 3.9, 35, 1, 'F');
+  doc.setTextColor(15, 118, 110); doc.text(dateEn, M + 6.5, 36.7);
+  doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(100, 116, 139);
+  doc.text(taches.length+' task'+(taches.length>1?'s':''), W - M, 36.7, { align:'right' });
+  // tâches : une case à cocher devant chacune
+  let y = Y0;
+  blocs.forEach((b, i)=>{
+    doc.setDrawColor(20, 184, 166); doc.setLineWidth(0.5); doc.setFillColor(255, 255, 255);
+    doc.roundedRect(M, y - 4.6, 5.6, 5.6, 1.4, 1.4, 'FD');
+    doc.setFont('helvetica','normal'); doc.setFontSize(FS); doc.setTextColor(30, 41, 59);
+    b.forEach((ligne, k)=> doc.text(ligne, TX, y + k*LH));
+    y += b.length*LH + GAP;
+    if(i < blocs.length-1){ const ys = y - LH - GAP + 4.1; doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.25); doc.line(TX, ys, W - M, ys); }   // filet entre deux tâches
+  });
+  // pied : remerciement
+  const yf = fin + 14;
+  doc.setDrawColor(20, 184, 166); doc.setLineWidth(0.6); doc.line(W/2 - 7, yf - 6, W/2 + 7, yf - 6);
+  doc.setFont('helvetica','italic'); doc.setFontSize(11.5); doc.setTextColor(100, 116, 139);
+  doc.text('Thank you!', W/2, yf, { align:'center' });
+  return new File([doc.output('blob')], 'cleaning-tasks-'+(isISODate(L.date)?L.date:todayISO())+'.pdf', { type:'application/pdf' });
+}
+async function mnPreparerPdf(L){
+  if(!(window.jspdf && window.jspdf.jsPDF)){
+    toast('Préparation du PDF…');
+    try{ await loadJsPDF(); }catch(e){ toast('PDF indisponible (hors-ligne ?)'); return null; }
+  }
+  try{ return mnPdf(L); }catch(e){ console.warn('pdf', e); toast('Impossible de créer le PDF'); return null; }
+}
+function mnVerifPret(L){
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  const t = L.taches;
+  if(!t.length || t.some(x=>!(x.en||'').trim())){ toast('Valide et traduis d\'abord la liste 🙂', 2600); return false; }
+  if(!isISODate(L.date)){ toast('Choisis la date du ménage 📅'); return false; }
+  if(t.some(x=>x.enDe!==x.fr) && !confirm('Des tâches ont été modifiées après la traduction. Continuer quand même ?')) return false;
+  return true;
+}
+function mnTelecharger(f){
+  const url = URL.createObjectURL(f), a = document.createElement('a');
+  a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 60000);
+  toast('📄 PDF prêt');
+}
+function mnMarquerEnvoye(L){ const M = mnListes().find(l=>l.id===L.id); if(M){ M.envoye = Date.now(); render(); } }
+function mnTexte(L, wa){
+  const g = wa ? '*' : '';
+  return '🧹 '+g+'Cleaning Tasks'+g+'\n📅 '+mnDateEn(L.date)+'\n\n'+L.taches.map(x=>'☐ '+(x.en||'').trim()).join('\n')+'\n\nThank you! 🙏';
+}
+function mnMobile(){ return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1); }
+function mnIOS(){ return /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1); }
+function mnPartageFichier(){
+  try{ return !!(navigator.canShare && navigator.share && navigator.canShare({ files:[new File(['x'], 'test.pdf', { type:'application/pdf' })] })); }catch(e){ return false; }
+}
+
+/* ----- fenêtre « Partager » ----- */
+const mnShareBg = document.getElementById('mnShareBg'), mnShareSheet = document.getElementById('mnShareSheet');
+async function mnOuvrirPartage(){
+  const L = mnCur(); if(!L || !mnVerifPret(L)) return;
+  const fichierOk = mnPartageFichier();
+  document.getElementById('mnShInfo').textContent = mnDateEn(L.date)+' · '+L.taches.length+' task'+(L.taches.length>1?'s':'');
+  document.getElementById('mnShNative').style.display = fichierOk ? '' : 'none';
+  document.getElementById('mnShSms').style.display = mnMobile() ? '' : 'none';
+  document.getElementById('mnShHint').textContent = fichierOk ? '' : 'Sur cet appareil, le fichier ne peut pas être envoyé directement : télécharge le PDF puis joins-le à ton message.';
+  mnFichier = null;
+  mnShareBg.classList.add('open'); mnShareSheet.classList.add('open');
+  mnFichier = await mnPreparerPdf(L);
+}
+function closeMnShare(){ mnShareBg.classList.remove('open'); mnShareSheet.classList.remove('open'); }
+document.getElementById('mnShareX').onclick = closeMnShare; mnShareBg.onclick = closeMnShare;
+enableSwipeDown(mnShareSheet, closeMnShare);
+// partage natif : appelé directement au toucher, avec le PDF déjà prêt (sinon l'iPhone refuse)
+document.getElementById('mnShNative').onclick = async ()=>{
+  const L = mnCur(); if(!L) return;
+  if(!mnFichier){ toast('PDF en préparation… réessaie dans une seconde'); return; }
+  try{ await navigator.share({ files:[mnFichier], title:'Cleaning Tasks' }); mnMarquerEnvoye(L); closeMnShare(); toast('📤 Envoyé !'); }
+  catch(e){ if(e && e.name==='AbortError') return; toast('Partage impossible : utilise « Télécharger le PDF »', 3000); }
+};
+document.getElementById('mnShDl').onclick = async ()=>{
+  const L = mnCur(); if(!L) return;
+  const f = mnFichier || await mnPreparerPdf(L); if(!f) return;
+  mnTelecharger(f); mnMarquerEnvoye(L);
+};
+document.getElementById('mnShWa').onclick = ()=>{
+  const L = mnCur(); if(!L) return;
+  window.open('https://wa.me/?text='+encodeURIComponent(mnTexte(L, true)), '_blank');
+  mnMarquerEnvoye(L); closeMnShare();
+};
+document.getElementById('mnShSms').onclick = ()=>{
+  const L = mnCur(); if(!L) return;
+  location.href = 'sms:'+(mnIOS() ? '&' : '?')+'body='+encodeURIComponent(mnTexte(L, false));
+  mnMarquerEnvoye(L); closeMnShare();
+};
+
 /* ----- Idées de films (suggestions TMDB) ----- */
 const suggBg=document.getElementById('suggBg'), suggSheet=document.getElementById('suggSheet');
 let suggKind='movie', suggWell=true, suggLastMood=null, suggList=[];
@@ -2222,6 +2756,7 @@ function commitReorder(key, ids){
 }
 
 function renderProgress(){
+  if(tab==='menage') return renderProgressMenage();
   let list = tab==='todo'? S.todos : tab==='film'? S.films : tab==='move'? [] : S.shop.filter(i=>itemStore(i)===curStore);
   if(tab==='todo' && todoCat){ const tc=S.todoCats.length?S.todoCats:[{id:'perso'}]; const f=tc[0].id; list=S.todos.filter(i=>catOrFirst(i.cat,tc,f)===todoCat); }
   const tot = list.length, done = list.filter(i=>i.done).length;
@@ -2392,9 +2927,9 @@ function openSheet(editItem=null, editKey=null){
   if(!editItem){ try{ inp.focus({preventScroll:true}); }catch(e){ inp.focus(); } }
 }
 function closeSheet(){ bg.classList.remove('open'); sheet.classList.remove('open'); inp.blur(); editState=null; }
-document.getElementById('fab').onclick = ()=>{ if(tab==='move') return addCarton(); openSheet(); };
+document.getElementById('fab').onclick = ()=>{ if(tab==='move') return addCarton(); if(tab==='menage') return mnFab(); openSheet(); };
 bg.onclick = closeSheet;
-document.getElementById('topBack').onclick = ()=>goBackTodo();
+document.getElementById('topBack').onclick = ()=>{ if(tab==='menage') return mnFermer(); goBackTodo(); };
 
 /* ----- Déplacer (appui long) : changer de rayon/catégorie/plateforme ----- */
 const moveBg = document.getElementById('moveBg'), moveSheet = document.getElementById('moveSheet');
@@ -3246,6 +3781,7 @@ function ensureShape(){
   if(typeof S.moveOn!=='boolean') S.moveOn=false;
   if(!S.rooms || !S.rooms.length) S.rooms=clone(DEFAULT_ROOMS);
   if(!Array.isArray(S.cartons)) S.cartons=[];
+  if(!Array.isArray(S.menage)) S.menage=[];
   if(!S.history || typeof S.history!=='object') S.history={};
   if(!S.catLearn || typeof S.catLearn!=='object') S.catLearn={};
   S.shop.forEach(i=>{ if(!i.store) i.store = S.stores[0].id; });
