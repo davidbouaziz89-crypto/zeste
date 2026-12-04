@@ -17,6 +17,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { nouvelleBase, creerUtilisateur, rpc, RACINE, DEJA_EN_PROD, lireSql } from '../or/pg-local.mjs';
 import { traiter, ajouterJours } from '../../supabase/functions/zeste-or-cours/index.ts';
+import { traiter as traiterMenage } from '../../supabase/functions/zeste-menage-traduction/index.ts';
 
 const PORT = Number(process.argv[2] || 8765);
 const U = '44444444-4444-4444-8444-444444444444';
@@ -83,6 +84,26 @@ const fauxReseau = async (url, init = {}) => {
   throw new Error('requête externe refusée : ' + url);
 };
 const ENV = { SUPABASE_URL: 'http://local', ANON_KEY: 'cle-anon', SERVICE_KEY: 'cle-service', GOLDAPI_KEY: 'cle-fictive' };
+
+// --- faux Mistral pour l'onglet Ménage : petit dictionnaire, sinon « [EN] texte » (traduction FICTIVE) ---
+// /essai/traduction?panne=1 : la traduction échoue (pour voir la saisie à la main)
+let panneTraduction = false;
+const DICO_MENAGE = { "passer l'aspirateur": 'Vacuum', 'laver les sols': 'Mop the floors', 'faire la poussière': 'Dust',
+  'nettoyer la salle de bain': 'Clean the bathroom', 'nettoyer les toilettes': 'Clean the toilets', 'nettoyer la cuisine': 'Clean the kitchen',
+  'changer les draps': 'Change the bed sheets', 'repasser le linge': 'Iron the clothes', 'nettoyer les vitres': 'Clean the windows',
+  'vider les poubelles': 'Empty the bins', 'nettoyer le frigo': 'Clean the fridge', 'nettoyer le four': 'Clean the oven',
+  'ranger le salon': 'Tidy up the living room', 'lancer une machine': 'Start a load of laundry' };
+const fauxMistral = async (url, init = {}) => {
+  const u = new URL(url);
+  if (u.pathname === '/auth/v1/user') return fauxReseau(url, init);
+  if (u.hostname !== 'api.mistral.ai') throw new Error('requête externe refusée : ' + url);
+  if (panneTraduction) return new Response('panne simulée', { status: 503 });
+  await new Promise(r => setTimeout(r, 700));   // le vrai modèle met un peu de temps
+  const { taches } = JSON.parse(JSON.parse(init.body).messages[1].content);
+  const items = taches.map(t => ({ n: t.n, en: DICO_MENAGE[t.fr.toLowerCase()] || '[EN] ' + t.fr }));
+  return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ items }) } }] }));
+};
+const ENV_MENAGE = { SUPABASE_URL: 'http://local', ANON_KEY: 'cle-anon', MISTRAL_API_KEY: 'cle-fictive' };
 
 // --- jeu d'essai (FICTIF) : listes du 30/10 + pièces d'or ---
 async function decor(){
@@ -173,6 +194,12 @@ http.createServer(async (req, res) => {
       await db.exec(lireSql('zeste-verrou-anciennes-versions.sql')); return ok(res, 'anciennes versions verrouillées'); }
     if (u.pathname === '/bouchon-supabase.js') { res.writeHead(200, { 'Content-Type': TYPES['.js'] }); return res.end(BOUCHON); }
     if (u.pathname === '/sw.js') { res.writeHead(404); return res.end(); }       // pas de cache hors-ligne pendant l'essai
+    if (u.pathname === '/essai/traduction') { panneTraduction = u.searchParams.get('panne') === '1'; return ok(res, { panneTraduction }); }
+    if (u.pathname === '/functions/v1/zeste-menage-traduction') {
+      const corps = await lireCorps(req);
+      const r = await traiterMenage(new Request('http://local' + u.pathname, { method: req.method, headers: req.headers, body: req.method === 'POST' ? corps : undefined }), ENV_MENAGE, fauxMistral);
+      res.writeHead(r.status, Object.fromEntries(r.headers)); return res.end(await r.text());
+    }
     if (u.pathname === '/essai/panne') { panne = u.searchParams.get('on') === '1'; return ok(res, { panne }); }
     if (u.pathname === '/essai/cours') { coursForce = Number(u.searchParams.get('g')) || null; return ok(res, { coursForce }); }
     if (u.pathname === '/essai/coupure') { coupure = u.searchParams.get('on') === '1'; return ok(res, { coupure }); }
