@@ -40,7 +40,7 @@ framework, pas de `npm install`. Les librairies sont chargées **depuis un CDN**
 | `sql/zeste-sync-v2.sql`, `sql/zeste-securite.sql`, `sql/zeste-or.sql` (+ `*-retour.sql`) | synchro à numéro de version, fermeture des accès anon, onglet Or — ordre et procédure : `MISE-EN-LIGNE.md` |
 | `sql/zeste-or-catalogue.sql` (+ `-retour`) | catalogue de 81 pièces d'or vérifiées (pays, années, poids légaux, source) — DOIT rester identique à `OR_TYPES` d'`index.html` (test) ; procédure : `MISE-EN-LIGNE-OR-CATALOGUE.md` |
 | `supabase/functions/zeste-or-cours/` | cours de l'or : **Swissquote** en source principale (cotation publique XAU/EUR, sans clé, cache 15 min), GoldAPI en secours seulement ; GoldAPI : clé dans le coffre Vault, secret `zeste_goldapi`, posée par la petite appli Mac `outils/cle-goldapi/` (`fabriquer-appli.sh TEST|PRODUCTION` → ~/Applications + alias Bureau ; David n'utilise jamais le Terminal ; quota de 300/mois commun : un seul environnement à la fois, `bascule-quota.sh`) — aucun redémarrage ; quota protégé) |
-| onglet **🧹 Ménage** (`index.html`, bloc « MÉNAGE ») | listes de tâches pour la femme de ménage : `S.menage` (dans la sauvegarde synchronisée, aucune table), traduction FR→EN par `supabase/functions/zeste-menage-traduction` (Mistral, comptes connectés, mêmes clé et contrôle que `zeste-suggest`), PDF « Cleaning Tasks » via jsPDF (déjà chargé à la demande pour les cartons), partage natif / WhatsApp / SMS ; tests : `tests/menage/edge.test.mjs` ; faux traducteur dans `tests/essai/serveur-essai.mjs` (`/essai/traduction?panne=1`) |
+| onglet **🧹 Ménage** (`index.html`, bloc « MÉNAGE ») | listes de tâches pour la femme de ménage : `S.menage` (dans la sauvegarde synchronisée, aucune table), traduction FR→EN par `supabase/functions/zeste-menage-traduction` (Claude Haiku `claude-haiku-5-5`, clé `ANTHROPIC_API_KEY` du serveur — seule fonction Zeste sur Claude ; comptes connectés, même contrôle que `zeste-suggest`), PDF « Cleaning Tasks » via jsPDF (déjà chargé à la demande pour les cartons), partage natif / WhatsApp / SMS ; tests : `tests/menage/edge.test.mjs` ; faux traducteur dans `tests/essai/serveur-essai.mjs` (`/essai/traduction?panne=1`) |
 | `outils/sauvegarde-zeste.sh`, `outils/verifier-sauvegarde.mjs` | sauvegarde du schéma `zeste` (lecture seule) et vérification par rechargement |
 | `outils/controle-production.sh`, `outils/deployer-fonctions.sh` | contrôle de la production en lecture seule (avant/après mise en ligne) ; installation des fonctions serveur avec sauvegarde et retour — procédure : `MISE-EN-LIGNE.md` |
 | branche `retour-securise` | retour arrière SANS rouvrir de faille : version du 02/11 (sans canal public) branchée sur la synchro v2 ; le verrou des anciennes versions reste |
@@ -105,7 +105,7 @@ node --test tests/or/calculs.test.mjs               # calculs de l'onglet Or (sa
 # bases locales jetables : pglite 0.5.9 installé HORS du dépôt, dossier passé dans PGLITE_DIR, lancer avec node
 PGLITE_DIR=… node --test tests/or/sql.test.mjs tests/sync/serveur.test.mjs
 PGLITE_DIR=… node --experimental-strip-types --test tests/or/edge.test.mjs
-node --experimental-strip-types --test tests/menage/edge.test.mjs   # traduction Ménage (faux Mistral)
+node --experimental-strip-types --test tests/menage/edge.test.mjs   # traduction Ménage (faux Claude)
 PGLITE_DIR=… node --experimental-strip-types tests/essai/serveur-essai.mjs 8766   # appli complète en local, 2 appareils
 ```
 

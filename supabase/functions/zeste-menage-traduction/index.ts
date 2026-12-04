@@ -1,17 +1,19 @@
 // Zeste 🍋 — Edge function : traduction des tâches de ménage (français → anglais simple).
 // Reçoit { taches: [{ id, fr }] } et renvoie { items: [{ id, en }] }.
-// Modèle : Mistral (mistral-small-latest, même clé MISTRAL_API_KEY que zeste-suggest) — tâche courte et simple.
+// Modèle : Claude Haiku (claude-haiku-5-5, le moins cher ; clé ANTHROPIC_API_KEY du serveur) — tâche courte et simple.
+// Seule fonction Zeste sur Claude : zeste-suggest (films) reste sur Mistral.
 // Réservée aux comptes connectés (FUNCTIONS_VERIFY_JWT=false côté serveur : la fonction contrôle elle-même le jeton),
-// sinon n'importe qui pourrait consommer le quota Mistral avec la clé anon publique de la page.
+// sinon n'importe qui pourrait consommer le crédit Claude avec la clé anon publique de la page.
 // Testable sous node (tests/menage/edge.test.mjs) : `traiter` reçoit l'environnement et le fetch à utiliser.
 
-export type Env = { SUPABASE_URL: string; ANON_KEY: string; MISTRAL_API_KEY?: string };
+export type Env = { SUPABASE_URL: string; ANON_KEY: string; ANTHROPIC_API_KEY?: string };
 type Fetch = typeof fetch;
 export type Tache = { id: string; fr: string };
 
 export const MAX_TACHES = 60;     // même plafond que l'appli
 export const MAX_CARACTERES = 300; // par tâche
-export const MODELE = "mistral-small-latest";
+export const MODELE = "claude-haiku-5-5";
+export const MAX_JETONS = 8000;   // 60 tâches de 300 caractères tiennent largement
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -81,27 +83,31 @@ export async function traiter(req: Request, env: Env, f: Fetch = fetch): Promise
   if (!(await utilisateurConnecte(req, env, f))) return json({ erreur: "connexion requise" }, 401);
   const taches = validerTaches(await req.json().catch(() => null));
   if (!taches) return json({ erreur: "liste invalide" }, 400);
-  if (!env.MISTRAL_API_KEY) return json({ erreur: "traduction indisponible" }, 503);
+  if (!env.ANTHROPIC_API_KEY) return json({ erreur: "traduction indisponible" }, 503);
   try {
-    const r = await f("https://api.mistral.ai/v1/chat/completions", {
+    const r = await f("https://api.anthropic.com/v1/messages", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.MISTRAL_API_KEY}` },
+      headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2026-10-21" },
       body: JSON.stringify({
         model: MODELE,
-        temperature: 0.2,
-        response_format: { type: "json_object" },
+        max_tokens: MAX_JETONS,
+        output_config: { effort: "low" },
+        system: CONSIGNE,
         messages: [
-          { role: "system", content: CONSIGNE },
           { role: "user", content: JSON.stringify({ taches: taches.map((t, i) => ({ n: i + 1, fr: t.fr })) }) },
         ],
       }),
     });
     if (!r.ok) {
-      console.error("zeste-menage-traduction : Mistral", r.status, (await r.text().catch(() => "")).slice(0, 300));
+      console.error("zeste-menage-traduction : Claude", r.status, (await r.text().catch(() => "")).slice(0, 300));
       return json({ erreur: "traduction indisponible" }, 502);
     }
     const data = await r.json();
-    const items = lireReponse(data?.choices?.[0]?.message?.content ?? "", taches);
+    // La réponse est une liste de blocs : on ne garde que le texte (un bloc de réflexion peut précéder).
+    const texte = (Array.isArray(data?.content) ? data.content : [])
+      .filter((b: { type?: string }) => b?.type === "text").map((b: { text?: string }) => b.text ?? "").join("");
+    if (data?.stop_reason !== "end_turn") console.error("zeste-menage-traduction : arrêt", data?.stop_reason);
+    const items = lireReponse(texte, taches);
     if (!items) return json({ erreur: "traduction incomplète" }, 502);
     return json({ items });
   } catch (e) {
@@ -115,7 +121,7 @@ if (typeof Deno !== "undefined") {
   // @ts-ignore
   const env: Env = { SUPABASE_URL: Deno.env.get("SUPABASE_URL")!, ANON_KEY: Deno.env.get("SUPABASE_ANON_KEY")!,
     // @ts-ignore
-    MISTRAL_API_KEY: Deno.env.get("MISTRAL_API_KEY") || undefined };
+    ANTHROPIC_API_KEY: Deno.env.get("ANTHROPIC_API_KEY") || undefined };
   // @ts-ignore
   Deno.serve((req: Request) => traiter(req, env));
 }
