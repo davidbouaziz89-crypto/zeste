@@ -1,5 +1,5 @@
 /* Service Worker Zeste — hors-ligne + base pour notifications push */
-const CACHE = 'zeste-v4'; // v4 : Prêts et Or transférés dans l'appli VALORA (19/11/2026)
+const CACHE = 'zeste-v5'; // v5 : accueil en grille, Mes documents, dictée, Face ID (12/2026)
 const ASSETS = [
   './',
   './index.html',

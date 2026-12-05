@@ -1,0 +1,3 @@
+pdf.js (pdfjs-dist 6.5.438, version « legacy » pour les anciens Safari) — Mozilla, licence Apache 2.0 (voir LICENSE).
+Fichiers copiés tels quels du paquet npm pdfjs-dist@6.5.438 (legacy/build). Sert à afficher les PDF de « Mes documents »
+sur l appareil, sans les envoyer nulle part. Pour mettre à jour : remplacer les deux .mjs par ceux de la nouvelle version.

@@ -46,10 +46,12 @@ export const AVANT_CORRECTIF = ['zeste-setup.sql', 'zeste-push.sql', 'zeste-auth
 export const DEJA_EN_PROD = [...AVANT_CORRECTIF, 'zeste-correctif-securite.sql'];
 // (sync-v2, securite et or sont en production depuis le 03/11/2026 ; le catalogue vient ensuite)
 export const A_APPLIQUER = ['zeste-sync-v2.sql', 'zeste-securite.sql', 'zeste-or.sql', 'zeste-or-catalogue.sql'];
+// (05/12/2026, pas encore en production) : « Mes documents » — coffre de documents chiffrés
+export const DOCUMENTS = ['zeste-documents.sql'];
 export const lireSql = (f) => readFileSync(path.join(RACINE, 'sql', f), 'utf8');
 
 // etapes : liste de scripts sql/ à charger (par défaut : toute la chaîne, comme après la mise en ligne)
-export async function nouvelleBase(etapes = [...DEJA_EN_PROD, ...A_APPLIQUER]){
+export async function nouvelleBase(etapes = [...DEJA_EN_PROD, ...A_APPLIQUER, ...DOCUMENTS]){
   const PGlite = await chargerPGlite();
   const db = new PGlite();
   await db.exec(PRELUDE);

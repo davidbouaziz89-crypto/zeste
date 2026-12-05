@@ -962,6 +962,103 @@
   .mic-barres i{width:3px;height:6px;border-radius:2px;background:var(--red);animation:micBarre .9s ease-in-out infinite}
   .mic-barres i:nth-child(2){animation-delay:.15s} .mic-barres i:nth-child(3){animation-delay:.3s} .mic-barres i:nth-child(4){animation-delay:.45s}
   @keyframes micBarre{0%,100%{height:5px}50%{height:18px}}
+  /* ============ MES DOCUMENTS ============ */
+  html:has(#view-docs.active .doc-porte) .fab{display:none}
+  .doc-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-99px}
+  .doc-porte{max-width:360px;margin:26px auto 0;display:flex;flex-direction:column;gap:10px;text-align:center}
+  .doc-porte .cad{width:84px;height:84px;margin:0 auto 4px;border-radius:26px;display:grid;place-items:center;font-size:40px;
+    background:linear-gradient(160deg,#6fb4ff,#1f5fe0);box-shadow:0 14px 28px -10px #1f5fe0, inset 0 1px 0 rgba(255,255,255,.45)}
+  .doc-porte h3{margin:6px 0 0;font-size:22px;font-weight:800}
+  .doc-porte p{margin:0;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.45}
+  .doc-porte .warn{background:hsl(35 100% 94%);color:#8a5a00;border-radius:14px;padding:10px 12px;font-size:13px;text-align:left}
+  :root[data-theme="dark"] .doc-porte .warn{background:#3a2c10;color:#ffd58a}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .doc-porte .warn{background:#3a2c10;color:#ffd58a} }
+  .doc-porte .field{font-size:16px;text-align:center}
+  .doc-err{color:var(--red);font-weight:700;font-size:13.5px;min-height:18px}
+  .doc-go{border:none;border-radius:16px;padding:15px;font-weight:800;font-size:16px;cursor:pointer;color:#fff;
+    background:linear-gradient(135deg,#4da8ff,#1f5fe0);box-shadow:0 8px 20px rgba(31,95,224,.35)}
+  .doc-go:active{transform:scale(.98)} .doc-go:disabled{opacity:.6}
+  .doc-load{text-align:center;color:var(--muted);font-weight:700;padding:70px 20px}
+  .doc-load i{display:block;width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--blue);animation:docTour .8s linear infinite}
+  @keyframes docTour{to{transform:rotate(360deg)}}
+  .doc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px 0}
+  .doc-top h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.4px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .doc-sec{flex:none;font-size:12px;font-weight:800;color:var(--green-d);background:hsl(145 70% 92%);padding:5px 10px;border-radius:20px}
+  :root[data-theme="dark"] .doc-sec{background:#16382a;color:#7be3ac}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .doc-sec{background:#16382a;color:#7be3ac} }
+  .doc-lab{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:22px 2px 10px}
+  .doc-dossiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin-top:16px}
+  .doc-dos{border:none;background:none;padding:0;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+  .doc-dos .ic{position:relative;width:100%;max-width:104px;aspect-ratio:64/52;transition:transform .16s;filter:drop-shadow(0 8px 10px hsl(var(--ch) 60% 40% / .28))}
+  .doc-dos:active .ic{transform:scale(.92)}
+  .doc-dos .ic svg{position:absolute;inset:0;width:100%;height:100%}
+  .doc-dos .ic .dos-ar{fill:hsl(var(--ch) 72% 48%)}
+  .doc-dos .ic .dos-av{fill:hsl(var(--ch) 86% 63%)}
+  .doc-dos .ic .dos-lu{fill:#fff;opacity:.22}
+  .doc-dos .ic .e{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:25px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
+  .doc-dos .ic .nb{position:absolute;right:6%;bottom:8%;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:rgba(255,255,255,.92);
+    color:hsl(var(--ch) 60% 32%);font-size:12px;font-weight:800;display:grid;place-items:center}
+  .doc-dos b{font-size:13.5px;font-weight:800;margin-top:7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .doc-dos small{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .doc-grille{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:14px}
+  .doc-rec{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .doc-rec::-webkit-scrollbar{display:none}
+  .doc-rec .doc-card{flex:none;width:122px}
+  .doc-card{border:none;background:none;padding:0;cursor:pointer;color:var(--ink);text-align:left;min-width:0;display:flex;flex-direction:column}
+  .doc-card .th{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--card);
+    box-shadow:var(--shadow-s);border:1.5px solid var(--line);transition:transform .16s}
+  .doc-card:active .th{transform:scale(.96)}
+  .doc-card .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .doc-card .th .vide{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;opacity:.5}
+  .doc-card .th .ty{position:absolute;left:7px;bottom:7px;font-size:10.5px;font-weight:800;letter-spacing:.4px;color:#fff;padding:3px 7px;border-radius:7px;background:rgba(20,20,35,.72)}
+  .doc-card .th .ty.pdf{background:#e5484d}
+  .doc-card b{font-size:14px;font-weight:800;margin-top:7px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+  .doc-card small{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
+  .doc-vide{text-align:center;color:var(--muted);font-weight:700;font-size:14.5px;padding:34px 16px 6px;line-height:1.45}
+  .doc-vide .big{font-size:46px;display:block;margin-bottom:6px}
+  .doc-outils{display:flex;gap:10px;margin-top:26px}
+  .doc-outils button{flex:1;border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:14px;padding:12px 8px;font-weight:800;font-size:14px;cursor:pointer}
+  .doc-outils button:active{transform:scale(.97)}
+  /* préparation d'un document */
+  .doc-pages{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+  .doc-pg{position:relative;flex:none;width:96px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--line);border:1.5px solid var(--line)}
+  .doc-pg img{width:100%;height:100%;object-fit:cover;display:block}
+  .doc-pg .n{position:absolute;left:6px;bottom:6px;min-width:22px;height:22px;border-radius:11px;background:rgba(20,20,35,.72);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+  .doc-pg .x{position:absolute;right:4px;top:4px;width:30px;height:30px;border-radius:50%;border:none;background:rgba(20,20,35,.72);color:#fff;font-size:13px;font-weight:800;cursor:pointer}
+  .doc-pg.plus{border:2.5px dashed var(--blue);background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:13px;cursor:pointer;text-align:center;line-height:1.3}
+  .doc-pg.plus span{font-size:26px;display:block}
+  .doc-pg.pdf{display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--muted);text-align:center}
+  .doc-champ-l{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:14px 2px 6px}
+  .doc-prog{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:12px;display:none}
+  .doc-prog.show{display:block}
+  .doc-prog i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#4da8ff,#1f5fe0);transition:width .2s}
+  .doc-cat-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .doc-cat-row input{border:2px solid var(--line);border-radius:12px;padding:10px;font-size:16px;font-family:inherit;font-weight:700;background:var(--field);color:var(--ink);outline:none;min-width:0}
+  .doc-cat-row input.em{width:52px;text-align:center;flex:none}
+  .doc-cat-row input.nm{flex:1}
+  .doc-cat-row button{flex:none;width:44px;height:44px;border-radius:12px;border:none;background:var(--line);color:var(--muted);font-weight:800;cursor:pointer}
+  .doc-cat-row button:disabled{opacity:.3}
+  /* visionneuse plein écran */
+  .doc-view{position:fixed;inset:0;z-index:80;background:#101018;color:#fff;display:none;flex-direction:column}
+  .doc-view.open{display:flex;animation:docVue .28s cubic-bezier(.2,.85,.25,1)}
+  @keyframes docVue{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  .doc-view .dv-top{flex:none;display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 8px) 12px 8px}
+  .doc-view .dv-top button{flex:none;width:44px;height:44px;border-radius:14px;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+  .doc-view .dv-top div{min-width:0;flex:1}
+  .doc-view .dv-top b{display:block;font-size:16px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .doc-view .dv-top small{display:block;font-size:12px;font-weight:700;opacity:.65}
+  .doc-view .dv-body{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;touch-action:pan-x pan-y pinch-zoom}
+  .doc-view .dv-body img, .doc-view .dv-body canvas{max-width:100%;height:auto;border-radius:8px;background:#fff;display:block;-webkit-user-select:none;user-select:none}
+  .doc-view .dv-body.zoom img, .doc-view .dv-body.zoom canvas{max-width:none;width:220%}
+  .doc-view .dv-body.zoom{align-items:flex-start}
+  .doc-view .dv-msg{margin:auto;text-align:center;font-weight:700;opacity:.8;padding:20px}
+  .doc-view .dv-msg i{display:block;width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#fff;animation:docTour .8s linear infinite}
+  .doc-view .dv-bar{flex:none;display:flex;gap:6px;padding:8px 10px calc(var(--safe-b) + 10px);background:rgba(255,255,255,.06)}
+  .doc-view .dv-bar button{flex:1;border:none;background:none;color:#fff;font-weight:800;font-size:11.5px;cursor:pointer;padding:6px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:52px}
+  .doc-view .dv-bar button:active{background:rgba(255,255,255,.14)}
+  .doc-view .dv-bar button:disabled{opacity:.35}
+  .doc-view .dv-bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .doc-view .dv-bar .sup{color:#ff8a8a}
 </style>
 </head>
 <body>
@@ -1247,6 +1344,95 @@
     <button class="mn-sh-btn" id="mnShWa"><span class="ic wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm5.6 13.7c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></span><span><b>WhatsApp</b><small>La liste en anglais, prête à envoyer</small></span></button>
     <button class="mn-sh-btn" id="mnShSms"><span class="ic sms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 2.5 1.4 4.8 3.7 6.3L5 21l4-2.1c1 .3 2 .4 3 .4 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg></span><span><b>SMS</b><small>La liste en anglais par message</small></span></button>
     <p class="mn-note" id="mnShHint"></p>
+  </div>
+</div>
+
+<!-- ============ MES DOCUMENTS ============ -->
+<input class="doc-in" type="file" id="docInCam" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true" />
+<input class="doc-in" type="file" id="docInLib" accept="image/*" multiple tabindex="-1" aria-hidden="true" />
+<input class="doc-in" type="file" id="docInFile" accept="application/pdf,image/*" tabindex="-1" aria-hidden="true" />
+
+<div class="sheet-bg" id="docAddBg"></div>
+<div class="sheet" id="docAddSheet">
+  <button class="sheet-x" id="docAddX" aria-label="Fermer">✕</button>
+  <div class="grab"></div>
+  <div class="sheet-body">
+    <h3>Ajouter un document</h3>
+    <button class="mn-sh-btn" id="docAddScan"><span class="ic">📑</span><span><b>Scanner un document</b><small>Photographie chaque page : Zeste les réunit en un seul PDF</small></span></button>
+    <button class="mn-sh-btn" id="docAddCam"><span class="ic">📷</span><span><b>Prendre une photo</b><small>Avec l'appareil photo de l'iPhone</small></span></button>
+    <button class="mn-sh-btn" id="docAddLib"><span class="ic">🖼️</span><span><b>Choisir dans mes photos</b><small>Une ou plusieurs images de la photothèque</small></span></button>
+    <button class="mn-sh-btn" id="docAddFile"><span class="ic">📎</span><span><b>Importer un fichier</b><small>PDF ou image, depuis Fichiers ou iCloud</small></span></button>
+  </div>
+</div>
+
+<div class="sheet-bg" id="docNewBg"></div>
+<div class="sheet" id="docNewSheet">
+  <button class="sheet-x" id="docNewX" aria-label="Fermer">✕</button>
+  <div class="grab"></div>
+  <div class="sheet-body">
+    <h3 id="docNewTitle">Nouveau document</h3>
+    <div class="doc-pages" id="docPages"></div>
+    <div class="seg" id="docFiltre" style="margin:4px 0 0">
+      <button class="on" data-f="couleur">🎨 Couleur</button>
+      <button data-f="doc">📄 Noir et blanc net</button>
+    </div>
+    <div class="doc-champ-l">Nom</div>
+    <input class="field" id="docNom" placeholder="Ex : Passeport" autocomplete="off" enterkeyhint="done" maxlength="120" />
+    <div class="doc-champ-l">Catégorie</div>
+    <div class="cat-pick" id="docCatPick" style="margin-top:0"></div>
+    <div id="docFormatBloc">
+      <div class="doc-champ-l">Enregistrer en</div>
+      <div class="seg" id="docFormat" style="margin-bottom:0">
+        <button class="on" data-fmt="pdf">PDF</button>
+        <button data-fmt="image">Image</button>
+      </div>
+    </div>
+    <div class="doc-prog" id="docProg"><i></i></div>
+    <div class="doc-err" id="docNewErr"></div>
+  </div>
+  <button class="submit" id="docSave">Enregistrer</button>
+</div>
+
+<div class="sheet-bg" id="docEditBg"></div>
+<div class="sheet" id="docEditSheet">
+  <button class="sheet-x" id="docEditX" aria-label="Fermer">✕</button>
+  <div class="grab"></div>
+  <div class="sheet-body">
+    <h3>Modifier le document</h3>
+    <div class="doc-champ-l" style="margin-top:0">Nom</div>
+    <input class="field" id="docEditNom" autocomplete="off" enterkeyhint="done" maxlength="120" />
+    <div class="doc-champ-l">Catégorie</div>
+    <div class="cat-pick" id="docEditCat" style="margin-top:0"></div>
+    <div class="doc-err" id="docEditErr"></div>
+  </div>
+  <button class="submit" id="docEditSave">Enregistrer</button>
+</div>
+
+<div class="sheet-bg" id="docCatsBg"></div>
+<div class="sheet set-sheet" id="docCatsSheet">
+  <button class="sheet-x" id="docCatsX" aria-label="Fermer">✕</button>
+  <div class="grab"></div>
+  <h3>🗂️ Catégories</h3>
+  <p class="set-hint" style="margin-top:0">Touche un emoji ou un nom pour le modifier. Les documents d'une catégorie supprimée vont dans « Autres ».</p>
+  <div id="docCatsList"></div>
+  <button class="add-cat" id="docCatAdd" style="margin-top:12px">＋ Ajouter une catégorie</button>
+  <div class="share-box" style="margin-top:22px">
+    <div class="share-h">🔑 Changer le code des documents</div>
+    <input class="field auth-inp" id="docCodeOld" type="password" placeholder="Code actuel" autocomplete="current-password" style="margin-top:10px" />
+    <input class="field auth-inp" id="docCodeNew" type="password" placeholder="Nouveau code (8 caractères minimum)" autocomplete="new-password" />
+    <button class="share-btn" id="docCodeBtn">Changer le code</button>
+    <div class="doc-err" id="docCodeErr"></div>
+  </div>
+</div>
+
+<div class="doc-view" id="docView" role="dialog" aria-modal="true">
+  <div class="dv-top"><button id="dvClose" aria-label="Fermer">✕</button><div><b id="dvNom"></b><small id="dvInfo"></small></div><button id="dvZoom" aria-label="Agrandir">🔍</button></div>
+  <div class="dv-body" id="dvBody"></div>
+  <div class="dv-bar">
+    <button id="dvShare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>Partager</button>
+    <button id="dvDl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5V15M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>Télécharger</button>
+    <button id="dvEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19z"/><path d="M14.5 6l3.5 3.5"/></svg>Modifier</button>
+    <button id="dvDel" class="sup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6V4.5h5V6M6.5 6.5l1 13h9l1-13M10 10.5v5.5M14 10.5v5.5"/></svg>Supprimer</button>
   </div>
 </div>
 
@@ -1852,7 +2038,7 @@ function renderTodo(){
 function goBackTodo(){ todoCat=null; paint(); renderProgress(); }
 function updateTopBack(){
   const b=document.getElementById('topBack'); if(!b) return;
-  b.style.display = ((tab==='todo' && todoCat) || (tab==='menage' && mnOpen)) ? 'grid' : 'none';
+  b.style.display = ((tab==='todo' && todoCat) || (tab==='menage' && mnOpen) || (tab==='docs' && DOC.cat && DOC.etat==='ouvert' && !searchQ)) ? 'grid' : 'none';
 }
 function rowTodo(t){
   const over = t.due && !t.done && t.due < Date.now();
@@ -2945,7 +3131,6 @@ function renderHome(){
   }; });
 }
 
-function renderDocs(){ document.getElementById('view-docs').innerHTML=''; }
 
 /* ============ RECHERCHE ============ */
 const searchEl = document.getElementById('search');
@@ -3090,9 +3275,9 @@ function micStart(){
   try{ r.start(); }catch(e){ micRec = null; micSecours(); }
 }
 micBtn.onclick = micStart;
-document.getElementById('fab').onclick = ()=>{ if(tab==='move') return addCarton(); if(tab==='menage') return mnFab(); openSheet(); };
+document.getElementById('fab').onclick = ()=>{ if(tab==='move') return addCarton(); if(tab==='menage') return mnFab(); if(tab==='docs') return docFab(); openSheet(); };
 bg.onclick = closeSheet;
-document.getElementById('topBack').onclick = ()=>{ if(tab==='menage') return mnFermer(); goBackTodo(); };
+document.getElementById('topBack').onclick = ()=>{ if(tab==='menage') return mnFermer(); if(tab==='docs'){ DOC.cat = null; renderDocs(); updateTopBack(); return; } goBackTodo(); };
 
 /* ----- Déplacer (appui long) : changer de rayon/catégorie/plateforme ----- */
 const moveBg = document.getElementById('moveBg'), moveSheet = document.getElementById('moveSheet');
@@ -3630,6 +3815,7 @@ async function onLogin(user){
   subscribePush(); syncReminders();
 }
 function onLogout(){
+  if(typeof docsOublier==='function'){ docsOublier(); dirtyViews.add('docs'); if(tab==='docs') renderDocs(); }
   if(cloud.chan){ try{ cloud.sb.removeChannel(cloud.chan); }catch(e){} cloud.chan=null; }
   clearInterval(pollT); pollT = null;
   cloud.on=false; cloud.id=null; cloud.email=null; updateShareUI(); setSyncState();
@@ -4124,6 +4310,480 @@ enableSwipeDown(setSheet, closeSettings);
 enableSwipeDown(moveSheet, closeMove);
 enableSwipeDown(magicSheet, closeMagic);
 enableSwipeDown(suggSheet, closeSugg);
+
+/* ============ MES DOCUMENTS ============
+   Coffre personnel : chaque document est CHIFFRÉ SUR L'APPAREIL (AES-GCM 256) avant d'être envoyé.
+   - clé maîtresse tirée au hasard sur l'appareil, jamais envoyée en clair ;
+   - elle est « enveloppée » par une clé dérivée du code des documents (PBKDF2-SHA256, 600 000 tours) : le serveur
+     ne reçoit ni le code ni la clé, seulement l'enveloppe et des contenus illisibles (fichier, nom, catégorie, aperçu) ;
+   - l'appareil garde la clé (non exportable) pour ne pas redemander le code ; « Verrouiller » l'efface.
+   Serveur : sql/zeste-documents.sql (fonctions zeste_doc_*, comptes connectés seulement, aucune adresse publique). */
+const DOC_ITER = 600000, DOC_CODE_MIN = 8, DOC_COTE_MAX = 2200;
+const DOC_CATS_DEF = [
+  {id:'identite',n:'Identité',e:'🪪'}, {id:'sante',n:'Santé',e:'🩺'}, {id:'famille',n:'Famille',e:'👨‍👩‍👧'},
+  {id:'assurances',n:'Assurances',e:'🛡️'}, {id:'banque',n:'Banque',e:'🏦'}, {id:'administratif',n:'Administratif',e:'🏛️'},
+  {id:'logement',n:'Logement',e:'🏠'}, {id:'vehicules',n:'Véhicules',e:'🚗'}, {id:'autres',n:'Autres',e:'📁'} ];
+const DOC_TEINTE = { identite:215, sante:350, famille:28, assurances:160, banque:262, administratif:45, logement:190, vehicules:8, autres:225 };
+const DOC = { etat:'?', uid:null, cle:null, coffre:null, limites:null, cats:[], docs:[], cat:null, charge:null, err:'' };
+const docTeinte = id => DOC_TEINTE[id] != null ? DOC_TEINTE[id] : catHue(id);
+const docTxt = s => new TextEncoder().encode(s), docLire = u => new TextDecoder().decode(u);
+function docB64(u){ let s=''; for(let i=0;i<u.length;i+=0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i+0x8000)); return btoa(s); }
+function docDeB64(s){ const b = atob(s), u = new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i] = b.charCodeAt(i); return u; }
+function docUuid(){ if(crypto.randomUUID) return crypto.randomUUID();
+  const r = crypto.getRandomValues(new Uint8Array(16)); r[6] = (r[6]&0x0f)|0x40; r[8] = (r[8]&0x3f)|0x80;
+  const h = [...r].map(x=>x.toString(16).padStart(2,'0')).join(''); return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20); }
+async function docChiffrer(cle, u){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const c = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, cle, u));
+  const r = new Uint8Array(12 + c.length); r.set(iv); r.set(c, 12); return r;
+}
+async function docDechiffrer(cle, u){ return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv:u.subarray(0,12)}, cle, u.subarray(12))); }
+async function docCleDuCode(code, sel, iter){
+  const k = await crypto.subtle.importKey('raw', docTxt(code.normalize('NFKC')), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt:sel, iterations:iter, hash:'SHA-256'}, k, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+const docCleMaitresse = brut => crypto.subtle.importKey('raw', brut, {name:'AES-GCM'}, false, ['encrypt','decrypt']);   // non exportable
+async function docRpc(nom, args){
+  if(!cloud.sb || !cloud.on) throw new Error('Connexion requise');
+  const {data, error} = await cloud.sb.rpc(nom, args||{});
+  if(error) throw new Error(/failed to fetch|load failed|network/i.test(error.message||'') ? '🌐 Pas de connexion internet' : (error.message||'Erreur').replace(/^Documents : /,''));
+  return data;
+}
+/* la clé gardée sur l'appareil (IndexedDB), rattachée au compte et à l'enveloppe en cours */
+function docIdb(){ return new Promise((res,rej)=>{ const r = indexedDB.open('zeste-docs', 1); r.onupgradeneeded = ()=>r.result.createObjectStore('cles'); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); }); }
+async function docCleLocale(uid){ try{ const db = await docIdb(); return await new Promise((res,rej)=>{ const q = db.transaction('cles').objectStore('cles').get(uid); q.onsuccess = ()=>res(q.result||null); q.onerror = ()=>rej(q.error); }); }catch(e){ return null; } }
+async function docGarderCle(uid, v){ try{ const db = await docIdb(); await new Promise((res,rej)=>{ const t = db.transaction('cles','readwrite'); if(v) t.objectStore('cles').put(v, uid); else t.objectStore('cles').delete(uid); t.oncomplete = res; t.onerror = ()=>rej(t.error); }); }catch(e){} }
+
+function docsOublier(){ DOC.docs.forEach(d=>{ if(d.vig) URL.revokeObjectURL(d.vig); }); docCache.clear();
+  Object.assign(DOC, { etat:'?', uid:null, cle:null, coffre:null, cats:[], docs:[], cat:null, charge:null, err:'' }); }
+async function docsCharger(){
+  if(DOC.charge) return DOC.charge;
+  DOC.charge = (async ()=>{
+    try{
+      const r = await docRpc('zeste_doc_coffre_lire');
+      DOC.uid = cloud.id; DOC.limites = r.limites; DOC.coffre = r.coffre;
+      if(!r.coffre){ DOC.etat = 'creer'; return; }
+      if(!DOC.cle){ const m = await docCleLocale(cloud.id); if(m && m.env === r.coffre.cle) DOC.cle = m.cle; }
+      if(!DOC.cle){ DOC.etat = 'verrou'; return; }
+      await docsLire(); DOC.etat = 'ouvert';
+    }catch(e){ DOC.etat = 'erreur'; DOC.err = e.message; }
+  })();
+  await DOC.charge; DOC.charge = null;
+  if(tab==='docs'){ renderDocs(); updateTopBack(); } else dirtyViews.add('docs');
+}
+async function docsLire(){
+  let cats = null;
+  if(DOC.coffre.cats){ try{ cats = JSON.parse(docLire(await docDechiffrer(DOC.cle, docDeB64(DOC.coffre.cats)))); }catch(e){} }
+  DOC.cats = Array.isArray(cats) && cats.length ? cats : DOC_CATS_DEF.map(c=>({...c}));
+  if(!DOC.cats.some(c=>c.id==='autres')) DOC.cats.push({...DOC_CATS_DEF[DOC_CATS_DEF.length-1]});
+  const l = await docRpc('zeste_doc_liste'), out = [];
+  DOC.docs.forEach(d=>{ if(d.vig) URL.revokeObjectURL(d.vig); });
+  for(const x of l){
+    try{
+      const m = JSON.parse(docLire(await docDechiffrer(DOC.cle, docDeB64(x.meta)))); let vig = null;
+      if(x.vignette){ try{ vig = URL.createObjectURL(new Blob([await docDechiffrer(DOC.cle, docDeB64(x.vignette))], {type:'image/jpeg'})); }catch(e){} }
+      out.push({ ...m, id:x.id, blocs:x.blocs, vig });
+    }catch(e){ out.push({ id:x.id, blocs:x.blocs, nom:'Document illisible', cat:'autres', type:'', cree:Date.parse(x.cree)||0, illisible:true }); }
+  }
+  DOC.docs = out;
+}
+const docCatDe = d => DOC.cats.some(c=>c.id===d.cat) ? d.cat : 'autres';
+const docDate = t => t ? new Date(t).toLocaleDateString('fr-FR') : '';
+const docPoids = n => n > 1048576 ? (n/1048576).toFixed(1).replace('.',',')+' Mo' : Math.max(1, Math.round(n/1024))+' Ko';
+const docEstPdf = d => d.type === 'application/pdf';
+function docCarte(d){
+  const info = [docDate(d.cree), docEstPdf(d) && d.pages ? d.pages+' page'+(d.pages>1?'s':'') : ''].filter(Boolean).join(' · ');
+  return `<button class="doc-card" data-doc="${d.id}"><span class="th">${d.vig ? `<img src="${d.vig}" alt="" />` : `<span class="vide">📄</span>`}
+    <span class="ty ${docEstPdf(d)?'pdf':''}">${docEstPdf(d)?'PDF':'IMAGE'}</span></span><b>${esc(d.nom||'Sans nom')}</b><small>${info}</small></button>`;
+}
+function docPorte(emo, titre, texte, suite){ return `<div class="doc-porte"><div class="cad">${emo}</div><h3>${titre}</h3><p>${texte}</p>${suite||''}</div>`; }
+
+function renderDocs(){
+  const el = document.getElementById('view-docs'); if(!el) return;
+  if(!cloud.on){
+    if(DOC.etat!=='?') docsOublier();
+    el.innerHTML = docPorte('🔐','Connecte-toi pour ouvrir tes documents','Tes documents sont protégés par ton compte : ils ne sont jamais gardés sur un appareil non connecté.','<button class="doc-go" id="docLogin">Se connecter</button>');
+    el.querySelector('#docLogin').onclick = openSettings; return;
+  }
+  if(!(window.crypto && crypto.subtle && window.indexedDB)){ el.innerHTML = docPorte('⚠️','Chiffrement indisponible','Ce navigateur ne permet pas de chiffrer tes documents. Ouvre Zeste dans Safari.'); return; }
+  if(DOC.uid && DOC.uid !== cloud.id) docsOublier();
+  if(DOC.etat==='?'){ el.innerHTML = '<div class="doc-load"><i></i>Ouverture du coffre…</div>'; docsCharger(); return; }
+  if(DOC.etat==='erreur'){
+    el.innerHTML = docPorte('🌧️','Coffre inaccessible', esc(DOC.err||'Réessaie dans un instant.'), '<button class="doc-go" id="docRetry">Réessayer</button>');
+    el.querySelector('#docRetry').onclick = ()=>{ DOC.etat='?'; renderDocs(); }; return;
+  }
+  if(DOC.etat==='creer'){
+    el.innerHTML = `<form class="doc-porte" id="docCreer"><div class="cad">🔒</div><h3>Crée ton coffre de documents</h3>
+      <p>Tes documents sont <b>chiffrés sur ton appareil</b> avant d'être envoyés : personne d'autre ne peut les lire, même sur le serveur. Choisis le code qui les protège.</p>
+      <input class="doc-in" type="text" autocomplete="username" value="Zeste — code des documents" tabindex="-1" aria-hidden="true" />
+      <input class="field" type="password" id="docCode1" autocomplete="new-password" placeholder="Code des documents (${DOC_CODE_MIN} caractères min.)" />
+      <input class="field" type="password" id="docCode2" autocomplete="new-password" placeholder="Répète le code" />
+      <p class="warn">⚠️ Ce code n'est connu que de toi. S'il est perdu, <b>personne ne pourra rouvrir tes documents</b>. Laisse ton iPhone l'enregistrer dans « Mots de passe », ou note-le en lieu sûr.</p>
+      <div class="doc-err" id="docErr"></div><button class="doc-go" type="submit">Créer mon coffre</button></form>`;
+    el.querySelector('#docCreer').onsubmit = ev=>{ ev.preventDefault(); docCreerCoffre(el); }; return;
+  }
+  if(DOC.etat==='verrou'){
+    el.innerHTML = `<form class="doc-porte" id="docOuvrir"><div class="cad">🔒</div><h3>Mes documents</h3>
+      <p>Entre ton code des documents pour ouvrir le coffre sur cet appareil. Il ne sera plus redemandé ici.</p>
+      <input class="doc-in" type="text" autocomplete="username" value="Zeste — code des documents" tabindex="-1" aria-hidden="true" />
+      <input class="field" type="password" id="docCode1" autocomplete="current-password" placeholder="Code des documents" />
+      <div class="doc-err" id="docErr"></div><button class="doc-go" type="submit">Ouvrir</button></form>`;
+    el.querySelector('#docOuvrir').onsubmit = ev=>{ ev.preventDefault(); docOuvrirCoffre(el); }; return;
+  }
+  docsPeindre(el);
+}
+async function docCreerCoffre(el){
+  const c1 = el.querySelector('#docCode1').value, c2 = el.querySelector('#docCode2').value, err = el.querySelector('#docErr'), btn = el.querySelector('.doc-go');
+  if(c1.length < DOC_CODE_MIN){ err.textContent = 'Le code doit faire au moins '+DOC_CODE_MIN+' caractères.'; return; }
+  if(c1 !== c2){ err.textContent = 'Les deux codes ne sont pas identiques.'; return; }
+  err.textContent = ''; btn.disabled = true; btn.textContent = 'Création…';
+  try{
+    const sel = crypto.getRandomValues(new Uint8Array(16)), brut = crypto.getRandomValues(new Uint8Array(32));
+    const env = docB64(await docChiffrer(await docCleDuCode(c1, sel, DOC_ITER), brut));
+    await docRpc('zeste_doc_coffre_enregistrer', { p_sel:docB64(sel), p_iterations:DOC_ITER, p_cle:env });
+    DOC.cle = await docCleMaitresse(brut); brut.fill(0);
+    DOC.coffre = { sel:docB64(sel), iterations:DOC_ITER, cle:env, cats:null };
+    await docGarderCle(cloud.id, { env, cle:DOC.cle });
+    await docsLire(); DOC.etat = 'ouvert'; renderDocs(); toast('🔒 Coffre créé');
+  }catch(e){ btn.disabled = false; btn.textContent = 'Créer mon coffre'; err.textContent = '❌ '+e.message; if(/existe déjà/.test(e.message)){ DOC.etat='?'; renderDocs(); } }
+}
+async function docBrutDepuisCode(code){   // clé maîtresse en clair, le temps de l'ouvrir ou de changer de code
+  const kek = await docCleDuCode(code, docDeB64(DOC.coffre.sel), DOC.coffre.iterations);
+  try{ return await docDechiffrer(kek, docDeB64(DOC.coffre.cle)); }catch(e){ throw new Error('Code incorrect'); }
+}
+async function docOuvrirCoffre(el){
+  const code = el.querySelector('#docCode1').value, err = el.querySelector('#docErr'), btn = el.querySelector('.doc-go');
+  if(!code){ err.textContent = 'Entre ton code.'; return; }
+  err.textContent = ''; btn.disabled = true; btn.textContent = 'Ouverture…';
+  try{
+    const brut = await docBrutDepuisCode(code);
+    DOC.cle = await docCleMaitresse(brut); brut.fill(0);
+    await docGarderCle(cloud.id, { env:DOC.coffre.cle, cle:DOC.cle });
+    await docsLire(); DOC.etat = 'ouvert'; renderDocs();
+  }catch(e){ btn.disabled = false; btn.textContent = 'Ouvrir'; err.textContent = '❌ '+e.message; }
+}
+async function docVerrouiller(){
+  if(!confirm('Verrouiller le coffre sur cet appareil ? Ton code sera redemandé pour le rouvrir.')) return;
+  await docGarderCle(cloud.id, null); const c = DOC.coffre, l = DOC.limites; docsOublier();
+  Object.assign(DOC, { uid:cloud.id, coffre:c, limites:l, etat:'verrou' }); renderDocs(); updateTopBack();
+}
+
+const DOC_DOSSIER = '<svg viewBox="0 0 64 52" aria-hidden="true"><path class="dos-ar" d="M3 9a6 6 0 0 1 6-6h14.2a6 6 0 0 1 4.5 2l2.6 3H55a6 6 0 0 1 6 6v10H3z"/><rect class="dos-av" x="3" y="13.5" width="58" height="36.5" rx="7"/><rect class="dos-lu" x="3" y="13.5" width="58" height="13" rx="7"/></svg>';
+function docsPeindre(el){
+  if(DOC.cat && !DOC.cats.some(c=>c.id===DOC.cat)) DOC.cat = null;
+  const tri = l => l.slice().sort((a,b)=>(b.cree||0)-(a.cree||0));
+  let h = '';
+  if(searchQ){
+    const l = tri(DOC.docs.filter(d=>matchQ(d.nom||'')));
+    h = l.length ? `<div class="doc-lab" style="margin-top:12px">${l.length} document${l.length>1?'s':''}</div><div class="doc-grille">${l.map(docCarte).join('')}</div>` : emptyState('🔍','Aucun document','Essaie un autre nom');
+  }else if(DOC.cat){
+    const c = DOC.cats.find(x=>x.id===DOC.cat), l = tri(DOC.docs.filter(d=>docCatDe(d)===c.id));
+    h = `<div class="doc-top"><h2>${c.e} ${esc(c.n)}</h2><span class="doc-sec">🔒 Chiffré</span></div>`
+      + (l.length ? `<div class="doc-grille">${l.map(docCarte).join('')}</div>` : `<div class="doc-vide"><span class="big">${c.e}</span>Aucun document dans ce dossier.<br>Touche + pour en ajouter un.</div>`);
+  }else{
+    h = `<div class="doc-top"><h2>Mes documents</h2><span class="doc-sec">🔒 Chiffré</span></div><div class="doc-dossiers">`
+      + DOC.cats.map(c=>{ const n = DOC.docs.filter(d=>docCatDe(d)===c.id).length;
+          return `<button class="doc-dos" data-cat="${c.id}" style="--ch:${docTeinte(c.id)}"><span class="ic">${DOC_DOSSIER}<span class="e">${c.e}</span>${n?`<span class="nb">${n}</span>`:''}</span><b>${esc(c.n)}</b><small>${n ? n+' document'+(n>1?'s':'') : 'Vide'}</small></button>`; }).join('')
+      + `</div>`;
+    if(DOC.docs.length) h += `<div class="doc-lab">Ajoutés récemment</div><div class="doc-rec">${tri(DOC.docs).slice(0,8).map(docCarte).join('')}</div>`;
+    else h += `<div class="doc-vide"><span class="big">🗂️</span>Ton coffre est prêt.<br>Touche <b>+</b> pour ajouter ton premier document.</div>`;
+    h += `<div class="doc-outils"><button id="docCatsBtn">🗂️ Catégories</button><button id="docLockBtn">🔒 Verrouiller</button></div>`;
+  }
+  el.innerHTML = h;
+  el.querySelectorAll('[data-cat]').forEach(b=>{ b.onclick = ()=>{ DOC.cat = b.dataset.cat; renderDocs(); updateTopBack(); window.scrollTo(0,0); const g = el.firstElementChild; }; });
+  el.querySelectorAll('[data-doc]').forEach(b=>{ b.onclick = ()=>docVoir(b.dataset.doc); });
+  const cb = el.querySelector('#docCatsBtn'); if(cb) cb.onclick = docCatsOuvrir;
+  const lb = el.querySelector('#docLockBtn'); if(lb) lb.onclick = docVerrouiller;
+}
+
+/* ----- fenêtres ----- */
+function docFenetre(nom, ouvrir){ document.getElementById(nom+'Bg').classList.toggle('open', ouvrir); document.getElementById(nom+'Sheet').classList.toggle('open', ouvrir); }
+['docAdd','docNew','docEdit','docCats'].forEach(n=>{
+  const fermer = ()=>{ if(n==='docNew' && docNv && docNv.envoi) return; docFenetre(n, false); if(n==='docNew') docNvLacher(); if(n==='docCats') renderDocs(); };
+  document.getElementById(n+'Bg').onclick = fermer; document.getElementById(n+'X').onclick = fermer;
+  enableSwipeDown(document.getElementById(n+'Sheet'), fermer);
+});
+function docFab(){ if(DOC.etat!=='ouvert') return toast('Ouvre d\'abord ton coffre'); docFenetre('docAdd', true); }
+
+/* ----- images : lecture, réduction, rendu « document » ----- */
+async function docImageVersToile(fichier){
+  let src = null;
+  try{ src = await createImageBitmap(fichier, {imageOrientation:'from-image'}); }catch(e){}
+  if(!src){ const url = URL.createObjectURL(fichier);
+    try{ src = await new Promise((res,rej)=>{ const im = new Image(); im.onload = ()=>res(im); im.onerror = ()=>rej(new Error('Image illisible : '+(fichier.name||''))); im.src = url; }); }
+    finally{ setTimeout(()=>URL.revokeObjectURL(url), 5000); } }
+  const W = src.naturalWidth || src.width, H = src.naturalHeight || src.height, k = Math.min(1, DOC_COTE_MAX/Math.max(W,H));
+  const t = document.createElement('canvas'); t.width = Math.max(1, Math.round(W*k)); t.height = Math.max(1, Math.round(H*k));
+  const c = t.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0,0,t.width,t.height); c.drawImage(src, 0, 0, t.width, t.height);
+  if(src.close) src.close();
+  return t;
+}
+const docToileBlob = (t, q) => new Promise((res,rej)=>t.toBlob(b=>b?res(b):rej(new Error('Image impossible à enregistrer')), 'image/jpeg', q));
+function docRenduDocument(t){   // noir et blanc net : le papier devient blanc, l'encre noire (étirement de l'histogramme)
+  const c = t.getContext('2d'), im = c.getImageData(0,0,t.width,t.height), p = im.data, hist = new Uint32Array(256);
+  let n = 0; for(let i=0;i<p.length;i+=16){ hist[(p[i]*77 + p[i+1]*150 + p[i+2]*29) >> 8]++; n++; }
+  let a = 0, bas = 0, haut = 255; for(let v=0;v<256;v++){ a += hist[v]; if(a < n*.04) bas = v; if(a < n*.72) haut = v; }
+  if(haut - bas < 50) haut = Math.min(255, bas + 50); const k = 255/(haut - bas);
+  for(let i=0;i<p.length;i+=4){ let l = (((p[i]*77 + p[i+1]*150 + p[i+2]*29) >> 8) - bas) * k; l = l<0 ? 0 : l>255 ? 255 : l; p[i] = p[i+1] = p[i+2] = l; }
+  c.putImageData(im, 0, 0); return t;
+}
+async function docVignette(src){   // src : toile ou image → JPEG ≤ ~30 Ko
+  const W = src.width, H = src.height, k = Math.min(1, 300/W), t = document.createElement('canvas');
+  t.width = Math.max(1, Math.round(W*k)); t.height = Math.max(1, Math.round(H*k)); if(t.height > 420){ t.height = 420; }
+  t.getContext('2d').drawImage(src, 0, 0, W, Math.round(t.height/k), 0, 0, t.width, t.height);
+  let q = .62, b = await docToileBlob(t, q); while(b.size > 30000 && q > .25){ q -= .12; b = await docToileBlob(t, q); }
+  return b;
+}
+const docBlobUrlDonnees = b => new Promise((res,rej)=>{ const r = new FileReader(); r.onload = ()=>res(r.result); r.onerror = ()=>rej(r.error); r.readAsDataURL(b); });
+
+/* ----- lecteur PDF (pdf.js embarqué dans vendor/pdfjs, chargé seulement quand il sert) ----- */
+let docPdfjs = null;
+function docChargerPdfjs(){ return docPdfjs || (docPdfjs = import('./vendor/pdfjs/pdf.min.mjs').then(m=>{ m.GlobalWorkerOptions.workerSrc = './vendor/pdfjs/pdf.worker.min.mjs'; return m; }).catch(e=>{ docPdfjs = null; throw new Error('Lecteur PDF indisponible'); })); }
+async function docPdfOuvrir(octets){ const m = await docChargerPdfjs(); return m.getDocument({ data:octets.slice(), isEvalSupported:false, enableXfa:false }).promise; }
+async function docPdfPage(pdf, n, largeurPx){
+  const page = await pdf.getPage(n), v0 = page.getViewport({scale:1}), v = page.getViewport({scale:largeurPx/v0.width});
+  const t = document.createElement('canvas'); t.width = Math.round(v.width); t.height = Math.round(v.height);
+  await page.render({ canvasContext:t.getContext('2d'), canvas:t, viewport:v }).promise;
+  return t;
+}
+
+/* ----- préparation d'un nouveau document ----- */
+let docNv = null;   // { pages:[{toile, url, blob}], pdf:null|{octets,pages,vig}, filtre, cat, format, scan, envoi }
+function docNvLacher(){ if(docNv){ docNv.pages.forEach(p=>URL.revokeObjectURL(p.url)); if(docNv.pdf && docNv.pdf.url) URL.revokeObjectURL(docNv.pdf.url); } docNv = null; }
+function docNvNouveau(scan, nom){ docNvLacher(); docNv = { pages:[], pdf:null, filtre: scan?'doc':'couleur', cat: DOC.cat || 'autres', format:'pdf', scan:!!scan, envoi:false };
+  document.getElementById('docNom').value = nom || ''; document.getElementById('docNewErr').textContent = ''; document.getElementById('docProg').classList.remove('show'); }
+async function docNvPage(fichier){
+  const base = await docImageVersToile(fichier), p = { base };
+  await docNvRendre(p); docNv.pages.push(p);
+}
+async function docNvRendre(p){   // (re)fabrique l'image de la page selon le rendu choisi
+  const t = document.createElement('canvas'); t.width = p.base.width; t.height = p.base.height; t.getContext('2d').drawImage(p.base, 0, 0);
+  if(docNv.filtre==='doc') docRenduDocument(t);
+  p.toile = t; p.blob = await docToileBlob(t, docNv.filtre==='doc' ? .8 : .85);
+  if(p.url) URL.revokeObjectURL(p.url); p.url = URL.createObjectURL(p.blob);
+}
+function docNvPeindre(){
+  if(!docNv) return;
+  const P = document.getElementById('docPages'), n = docNv.pages.length;
+  document.getElementById('docNewTitle').textContent = docNv.scan ? 'Scanner un document' : 'Nouveau document';
+  if(docNv.pdf) P.innerHTML = docNv.pdf.url ? `<div class="doc-pg"><img src="${docNv.pdf.url}" alt="" /><span class="n">PDF · ${docNv.pdf.pages} p.</span></div>` : `<div class="doc-pg pdf">📄<br>PDF</div>`;
+  else P.innerHTML = docNv.pages.map((p,i)=>`<div class="doc-pg"><img src="${p.url}" alt="Page ${i+1}" /><span class="n">${i+1}</span><button class="x" data-x="${i}" aria-label="Retirer la page ${i+1}">✕</button></div>`).join('')
+    + `<button class="doc-pg plus" id="docPgPlus"><div><span>＋</span>${docNv.scan ? 'Page<br>suivante' : 'Ajouter<br>une image'}</div></button>`;
+  P.querySelectorAll('[data-x]').forEach(b=>{ b.onclick = ()=>{ const p = docNv.pages.splice(+b.dataset.x, 1)[0]; URL.revokeObjectURL(p.url); if(!docNv.pages.length){ docFenetre('docNew', false); docNvLacher(); return; } docNvPeindre(); }; });
+  const plus = P.querySelector('#docPgPlus'); if(plus) plus.onclick = ()=>document.getElementById(docNv.scan ? 'docInCam' : 'docInLib').click();
+  document.getElementById('docFiltre').style.display = docNv.pdf ? 'none' : 'flex';
+  document.querySelectorAll('#docFiltre button').forEach(b=>b.classList.toggle('on', b.dataset.f===docNv.filtre));
+  if(n > 1) docNv.format = 'pdf';
+  document.getElementById('docFormatBloc').style.display = (docNv.pdf || n > 1) ? 'none' : 'block';
+  document.querySelectorAll('#docFormat button').forEach(b=>b.classList.toggle('on', b.dataset.fmt===docNv.format));
+  const cp = document.getElementById('docCatPick');
+  cp.innerHTML = DOC.cats.map(c=>`<button data-c="${c.id}" class="${c.id===docNv.cat?'sel':''}"><span class="e">${c.e}</span>${esc(c.n)}</button>`).join('');
+  cp.querySelectorAll('button').forEach(b=>{ b.onclick = ()=>{ docNv.cat = b.dataset.c; cp.querySelectorAll('button').forEach(x=>x.classList.toggle('sel', x===b)); }; });
+  document.getElementById('docSave').textContent = docNv.pdf ? 'Enregistrer' : n > 1 ? `Enregistrer le PDF (${n} pages)` : 'Enregistrer';
+  P.scrollLeft = P.scrollWidth;
+}
+document.querySelectorAll('#docFiltre button').forEach(b=>{ b.onclick = async ()=>{ if(!docNv || docNv.envoi || docNv.filtre===b.dataset.f) return; docNv.filtre = b.dataset.f; for(const p of docNv.pages) await docNvRendre(p); docNvPeindre(); }; });
+document.querySelectorAll('#docFormat button').forEach(b=>{ b.onclick = ()=>{ if(!docNv || docNv.envoi) return; docNv.format = b.dataset.fmt; docNvPeindre(); }; });
+const docNomSansExt = n => (n||'').replace(/\.[a-z0-9]{2,5}$/i,'').replace(/[_]+/g,' ').trim();
+async function docRecevoir(fichiers, mode){   // mode : 'scan' | 'photo' | 'photos' | 'fichier'
+  fichiers = [...(fichiers||[])]; if(!fichiers.length) return;
+  docFenetre('docAdd', false);
+  const suite = !!(docNv && document.getElementById('docNewSheet').classList.contains('open') && !docNv.pdf);   // page ajoutée à un document en préparation
+  try{
+    if(!suite){
+      const f0 = fichiers[0], pdf = f0.type==='application/pdf' || /\.pdf$/i.test(f0.name||'');
+      const auj = new Date().toLocaleDateString('fr-FR');
+      docNvNouveau(mode==='scan', mode==='fichier' ? docNomSansExt(f0.name) : '');
+      document.getElementById('docNom').placeholder = mode==='scan' ? 'Ex : Ordonnance du '+auj : 'Ex : Passeport';
+      if(pdf){
+        const octets = new Uint8Array(await f0.arrayBuffer());
+        if(octets.length > 38*1048576) throw new Error('Fichier trop lourd (38 Mo au maximum)');
+        docNv.pdf = { octets, pages:0, vig:null, url:null };
+        try{ const d = await docPdfOuvrir(octets); docNv.pdf.pages = d.numPages; docNv.pdf.vig = await docVignette(await docPdfPage(d, 1, 600)); docNv.pdf.url = URL.createObjectURL(docNv.pdf.vig); }
+        catch(e){ console.warn('aperçu pdf', e); }
+        docNvPeindre(); docFenetre('docNew', true); return;
+      }
+    }
+    toast('Préparation…', 4000);
+    for(const f of fichiers){ if(f.type==='application/pdf') continue; await docNvPage(f); }
+    if(!docNv.pages.length) throw new Error('Aucune image lisible');
+    docNvPeindre(); docFenetre('docNew', true);
+  }catch(e){ toast('❌ '+e.message, 3500); if(!suite) docNvLacher(); }
+}
+[['docInCam', null], ['docInLib','photos'], ['docInFile','fichier']].forEach(([id, mode])=>{
+  const el = document.getElementById(id);
+  el.onchange = ()=>{ const fs = [...el.files]; el.value = ''; docRecevoir(fs, mode || (docScanEnCours ? 'scan' : 'photo')); };
+});
+let docScanEnCours = false;
+document.getElementById('docAddScan').onclick = ()=>{ docScanEnCours = true; document.getElementById('docInCam').click(); };
+document.getElementById('docAddCam').onclick  = ()=>{ docScanEnCours = false; document.getElementById('docInCam').click(); };
+document.getElementById('docAddLib').onclick  = ()=>document.getElementById('docInLib').click();
+document.getElementById('docAddFile').onclick = ()=>document.getElementById('docInFile').click();
+
+async function docEnvoyer(octets, meta, vigBlob, avance){
+  const id = docUuid(), c = await docChiffrer(DOC.cle, octets);
+  if(c.length > DOC.limites.fichier) throw new Error('Fichier trop lourd (40 Mo au maximum)');
+  const B = DOC.limites.bloc, blocs = Math.ceil(c.length/B);
+  const metaC = docB64(await docChiffrer(DOC.cle, docTxt(JSON.stringify(meta))));
+  const vigC = vigBlob ? docB64(await docChiffrer(DOC.cle, new Uint8Array(await vigBlob.arrayBuffer()))) : null;
+  await docRpc('zeste_doc_creer', { p:{ id, meta:metaC, vignette:vigC, taille:c.length, blocs } });
+  let i = 0, fait = 0;
+  const file = async ()=>{ while(i < blocs){ const n = i++; await docRpc('zeste_doc_bloc_ecrire', { p_id:id, p_n:n, p_data:docB64(c.subarray(n*B, (n+1)*B)) }); fait++; if(avance) avance(fait/blocs); } };
+  await Promise.all([file(), file(), file()]);
+  await docRpc('zeste_doc_terminer', { p_id:id });
+  return id;
+}
+document.getElementById('docSave').onclick = async ()=>{
+  if(!docNv || docNv.envoi) return;
+  const err = document.getElementById('docNewErr'), btn = document.getElementById('docSave'), prog = document.getElementById('docProg');
+  const nom = document.getElementById('docNom').value.trim();
+  if(!nom){ err.textContent = 'Donne un nom au document.'; document.getElementById('docNom').focus(); return; }
+  err.textContent = ''; docNv.envoi = true; const libelle = btn.textContent; btn.disabled = true; btn.textContent = 'Chiffrement et envoi…';
+  prog.classList.add('show'); prog.firstElementChild.style.width = '4%';
+  try{
+    let octets, type, pages, vig;
+    if(docNv.pdf){ octets = docNv.pdf.octets; type = 'application/pdf'; pages = docNv.pdf.pages; vig = docNv.pdf.vig; }
+    else{
+      vig = await docVignette(docNv.pages[0].toile); pages = docNv.pages.length;
+      if(pages===1 && docNv.format==='image'){ octets = new Uint8Array(await docNv.pages[0].blob.arrayBuffer()); type = 'image/jpeg'; }
+      else{
+        await loadJsPDF(); const { jsPDF } = window.jspdf; let pdf = null;
+        for(const p of docNv.pages){
+          const o = p.toile.width > p.toile.height ? 'l' : 'p';
+          if(!pdf) pdf = new jsPDF({ unit:'mm', format:'a4', orientation:o, compress:true }); else pdf.addPage('a4', o);
+          const PW = pdf.internal.pageSize.getWidth(), PH = pdf.internal.pageSize.getHeight(), k = Math.min(PW/p.toile.width, PH/p.toile.height);
+          const w = p.toile.width*k, h = p.toile.height*k;
+          pdf.addImage(await docBlobUrlDonnees(p.blob), 'JPEG', (PW-w)/2, (PH-h)/2, w, h, undefined, 'FAST');
+        }
+        octets = new Uint8Array(pdf.output('arraybuffer')); type = 'application/pdf';
+      }
+    }
+    const meta = { v:1, nom, cat:docNv.cat, type, taille:octets.length, pages, cree:Date.now() };
+    const id = await docEnvoyer(octets, meta, vig, f=>{ prog.firstElementChild.style.width = Math.round(4 + f*96)+'%'; });
+    DOC.docs.push({ ...meta, id, blocs:Math.ceil((octets.length+28)/DOC.limites.bloc), vig: vig ? URL.createObjectURL(vig) : null });
+    docCache.set(id, octets);
+    docNv.envoi = false; docFenetre('docNew', false); docNvLacher(); renderDocs(); toast('🔒 Document enregistré');
+  }catch(e){ docNv.envoi = false; err.textContent = '❌ '+e.message; }
+  btn.disabled = false; btn.textContent = libelle; prog.classList.remove('show');
+};
+
+/* ----- ouvrir un document ----- */
+const docCache = new Map();   // derniers documents déchiffrés (mémoire seulement, jamais sur disque)
+async function docOctets(d, avance){
+  if(docCache.has(d.id)) return docCache.get(d.id);
+  const parts = new Array(d.blocs); let i = 0, fait = 0;
+  const file = async ()=>{ while(i < d.blocs){ const n = i++; parts[n] = docDeB64(await docRpc('zeste_doc_bloc_lire', { p_id:d.id, p_n:n })); fait++; if(avance) avance(fait/d.blocs); } };
+  await Promise.all([file(), file(), file(), file()]);
+  const c = new Uint8Array(parts.reduce((s,p)=>s+p.length, 0)); let o = 0; parts.forEach(p=>{ c.set(p, o); o += p.length; });
+  let clair; try{ clair = await docDechiffrer(DOC.cle, c); }catch(e){ throw new Error('Document illisible avec ce code'); }
+  docCache.set(d.id, clair); while(docCache.size > 3) docCache.delete(docCache.keys().next().value);
+  return clair;
+}
+let dvDoc = null, dvUrl = null, dvJeton = 0;
+const dvBody = document.getElementById('dvBody'), dvEl = document.getElementById('docView');
+function dvBoutons(ok){ ['dvShare','dvDl'].forEach(id=>{ document.getElementById(id).disabled = !ok; }); }
+async function docVoir(id){
+  const d = DOC.docs.find(x=>x.id===id); if(!d) return;
+  dvDoc = d; const jeton = ++dvJeton;
+  document.getElementById('dvNom').textContent = d.nom || 'Sans nom';
+  const c = DOC.cats.find(x=>x.id===docCatDe(d));
+  document.getElementById('dvInfo').textContent = [c ? c.e+' '+c.n : '', docDate(d.cree), d.taille ? docPoids(d.taille) : ''].filter(Boolean).join(' · ');
+  dvBody.classList.remove('zoom'); dvBody.innerHTML = '<div class="dv-msg"><i></i><span id="dvPct">Déchiffrement…</span></div>';
+  dvBoutons(false); dvEl.classList.add('open');
+  try{
+    const octets = await docOctets(d, f=>{ const p = document.getElementById('dvPct'); if(p && jeton===dvJeton) p.textContent = 'Téléchargement… '+Math.round(f*100)+' %'; });
+    if(jeton !== dvJeton) return;
+    dvBoutons(true);
+    if(docEstPdf(d)){
+      const pdf = await docPdfOuvrir(octets); if(jeton !== dvJeton) return;
+      dvBody.innerHTML = ''; const larg = Math.min(1600, Math.round((dvBody.clientWidth - 20) * Math.min(3, window.devicePixelRatio||2)));
+      for(let n = 1; n <= pdf.numPages; n++){ const t = await docPdfPage(pdf, n, larg); if(jeton !== dvJeton) return; dvBody.appendChild(t); }
+    }else{
+      if(dvUrl) URL.revokeObjectURL(dvUrl); dvUrl = URL.createObjectURL(new Blob([octets], {type:d.type||'image/jpeg'}));
+      dvBody.innerHTML = `<img src="${dvUrl}" alt="" />`;
+    }
+  }catch(e){ if(jeton === dvJeton) dvBody.innerHTML = `<div class="dv-msg">❌ ${esc(e.message||'Ouverture impossible')}</div>`; }
+}
+function docVoirFermer(){ dvJeton++; dvEl.classList.remove('open'); dvBody.innerHTML = ''; if(dvUrl){ URL.revokeObjectURL(dvUrl); dvUrl = null; } dvDoc = null; }
+document.getElementById('dvClose').onclick = docVoirFermer;
+document.getElementById('dvZoom').onclick = ()=>dvBody.classList.toggle('zoom');
+function docFichier(d){ const o = docCache.get(d.id); if(!o) return null;
+  const nom = (d.nom||'document').replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,80) + (docEstPdf(d) ? '.pdf' : '.jpg');
+  return new File([o], nom, { type: d.type || 'image/jpeg' }); }
+function docTelechargerFichier(f){ const url = URL.createObjectURL(f), a = document.createElement('a'); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 60000); }
+document.getElementById('dvShare').onclick = async ()=>{
+  const f = dvDoc && docFichier(dvDoc); if(!f) return;
+  let ok = false; try{ ok = !!(navigator.canShare && navigator.share && navigator.canShare({files:[f]})); }catch(e){}
+  if(!ok){ docTelechargerFichier(f); return toast('Partage indisponible ici : document téléchargé'); }
+  try{ await navigator.share({ files:[f], title:dvDoc.nom }); }catch(e){ if(e && e.name!=='AbortError') toast('Partage impossible'); }
+};
+document.getElementById('dvDl').onclick = ()=>{ const f = dvDoc && docFichier(dvDoc); if(f){ docTelechargerFichier(f); toast('⬇️ Téléchargement lancé'); } };
+document.getElementById('dvDel').onclick = async ()=>{
+  const d = dvDoc; if(!d) return;
+  if(!confirm('Supprimer définitivement « '+(d.nom||'ce document')+' » ? Cette action est irréversible.')) return;
+  try{ await docRpc('zeste_doc_supprimer', { p_id:d.id }); }catch(e){ return toast('❌ '+e.message, 3000); }
+  if(d.vig) URL.revokeObjectURL(d.vig); docCache.delete(d.id); DOC.docs = DOC.docs.filter(x=>x.id!==d.id);
+  docVoirFermer(); renderDocs(); toast('🗑️ Document supprimé');
+};
+/* ----- modifier le nom / la catégorie ----- */
+const docMetaDe = d => ({ v:1, nom:d.nom, cat:d.cat, type:d.type, taille:d.taille, pages:d.pages, cree:d.cree });
+async function docMetaEnregistrer(d){ await docRpc('zeste_doc_modifier', { p_id:d.id, p_meta:docB64(await docChiffrer(DOC.cle, docTxt(JSON.stringify(docMetaDe(d))))) }); }
+let docEdCat = null;
+document.getElementById('dvEdit').onclick = ()=>{
+  const d = dvDoc; if(!d || d.illisible) return;
+  document.getElementById('docEditNom').value = d.nom || ''; document.getElementById('docEditErr').textContent = ''; docEdCat = docCatDe(d);
+  const cp = document.getElementById('docEditCat');
+  cp.innerHTML = DOC.cats.map(c=>`<button data-c="${c.id}" class="${c.id===docEdCat?'sel':''}"><span class="e">${c.e}</span>${esc(c.n)}</button>`).join('');
+  cp.querySelectorAll('button').forEach(b=>{ b.onclick = ()=>{ docEdCat = b.dataset.c; cp.querySelectorAll('button').forEach(x=>x.classList.toggle('sel', x===b)); }; });
+  document.getElementById('docEditSheet').style.zIndex = 86; document.getElementById('docEditBg').style.zIndex = 85;
+  docFenetre('docEdit', true);
+};
+document.getElementById('docEditSave').onclick = async ()=>{
+  const d = dvDoc, nom = document.getElementById('docEditNom').value.trim(), err = document.getElementById('docEditErr'); if(!d) return;
+  if(!nom){ err.textContent = 'Le nom ne peut pas être vide.'; return; }
+  const avant = { nom:d.nom, cat:d.cat }; d.nom = nom; d.cat = docEdCat;
+  try{ await docMetaEnregistrer(d); }catch(e){ Object.assign(d, avant); err.textContent = '❌ '+e.message; return; }
+  docFenetre('docEdit', false); document.getElementById('dvNom').textContent = d.nom;
+  const c = DOC.cats.find(x=>x.id===docCatDe(d)); document.getElementById('dvInfo').textContent = [c ? c.e+' '+c.n : '', docDate(d.cree), d.taille ? docPoids(d.taille) : ''].filter(Boolean).join(' · ');
+  renderDocs(); toast('✓ Modifié');
+};
+/* ----- catégories (créer, renommer, supprimer) + changement de code ----- */
+let docCatsT = null;
+async function docCatsEnregistrer(){ const c = docB64(await docChiffrer(DOC.cle, docTxt(JSON.stringify(DOC.cats)))); await docRpc('zeste_doc_cats_enregistrer', { p_cats:c }); DOC.coffre.cats = c; }
+function docCatsPlusTard(){ clearTimeout(docCatsT); docCatsT = setTimeout(()=>docCatsEnregistrer().catch(e=>toast('❌ '+e.message, 3000)), 500); }
+function docCatsOuvrir(){ docCatsPeindre(); ['docCodeOld','docCodeNew'].forEach(i=>{ document.getElementById(i).value = ''; }); document.getElementById('docCodeErr').textContent = ''; docFenetre('docCats', true); }
+function docCatsPeindre(){
+  const L = document.getElementById('docCatsList');
+  L.innerHTML = DOC.cats.map((c,i)=>`<div class="doc-cat-row"><input class="em" data-e="${i}" value="${esc(c.e)}" maxlength="8" aria-label="Emoji" /><input class="nm" data-n="${i}" value="${esc(c.n).replace(/"/g,'&quot;')}" maxlength="30" aria-label="Nom" /><button data-s="${i}" ${c.id==='autres'?'disabled':''} aria-label="Supprimer la catégorie">✕</button></div>`).join('');
+  L.querySelectorAll('[data-e]').forEach(x=>{ x.oninput = ()=>{ DOC.cats[+x.dataset.e].e = x.value.trim() || '📁'; docCatsPlusTard(); }; });
+  L.querySelectorAll('[data-n]').forEach(x=>{ x.oninput = ()=>{ const v = x.value.trim(); if(v){ DOC.cats[+x.dataset.n].n = v; docCatsPlusTard(); } }; });
+  L.querySelectorAll('[data-s]').forEach(x=>{ x.onclick = async ()=>{
+    const c = DOC.cats[+x.dataset.s], dedans = DOC.docs.filter(d=>d.cat===c.id);
+    if(!confirm('Supprimer la catégorie « '+c.n+' » ?'+(dedans.length ? '\n\nSes '+dedans.length+' document(s) iront dans « Autres » (ils ne sont pas supprimés).' : ''))) return;
+    try{ for(const d of dedans){ d.cat = 'autres'; await docMetaEnregistrer(d); }
+      DOC.cats = DOC.cats.filter(y=>y!==c); await docCatsEnregistrer(); }catch(e){ toast('❌ '+e.message, 3000); }
+    docCatsPeindre();
+  }; });
+}
+document.getElementById('docCatAdd').onclick = ()=>{
+  const autres = DOC.cats.findIndex(c=>c.id==='autres'), c = { id:'c'+Math.random().toString(36).slice(2,9), n:'Nouvelle catégorie', e:'📂' };
+  DOC.cats.splice(autres < 0 ? DOC.cats.length : autres, 0, c); docCatsPeindre(); docCatsPlusTard();
+  const champ = document.querySelector(`#docCatsList [data-n="${DOC.cats.indexOf(c)}"]`); if(champ){ champ.focus(); champ.select(); }
+};
+document.getElementById('docCodeBtn').onclick = async ()=>{
+  const a = document.getElementById('docCodeOld').value, n = document.getElementById('docCodeNew').value, err = document.getElementById('docCodeErr'), btn = document.getElementById('docCodeBtn');
+  if(n.length < DOC_CODE_MIN){ err.textContent = 'Le nouveau code doit faire au moins '+DOC_CODE_MIN+' caractères.'; return; }
+  err.textContent = ''; btn.disabled = true;
+  try{
+    const brut = await docBrutDepuisCode(a), sel = crypto.getRandomValues(new Uint8Array(16));
+    const env = docB64(await docChiffrer(await docCleDuCode(n, sel, DOC_ITER), brut)); brut.fill(0);
+    await docRpc('zeste_doc_coffre_enregistrer', { p_sel:docB64(sel), p_iterations:DOC_ITER, p_cle:env, p_ancienne:DOC.coffre.cle });
+    Object.assign(DOC.coffre, { sel:docB64(sel), iterations:DOC_ITER, cle:env });
+    await docGarderCle(cloud.id, { env, cle:DOC.cle });
+    document.getElementById('docCodeOld').value = ''; document.getElementById('docCodeNew').value = ''; toast('🔑 Code changé');
+  }catch(e){ err.textContent = '❌ '+(/Code incorrect/.test(e.message) ? 'Code actuel incorrect' : e.message); }
+  btn.disabled = false;
+};
 
 /* Clavier iOS : les fenêtres remontent au-dessus du clavier (API visualViewport) */
 if(window.visualViewport){
