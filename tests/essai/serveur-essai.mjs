@@ -112,6 +112,7 @@ const ENV_MENAGE = { SUPABASE_URL: 'http://local', ANON_KEY: 'cle-anon', ANTHROP
 // --- jeu d'essai (FICTIF) : listes du 30/10 + pièces d'or ---
 async function decor(){
   await db.exec(`delete from zeste.user_data; delete from zeste.reminders; delete from zeste.push_subs;`);
+  if (MODE !== 'correctif') await db.exec(`delete from zeste.documents; delete from zeste.doc_coffre; delete from zeste.passkeys; delete from zeste.passkey_defis; delete from zeste.passkey_poignees;`);
   if (MODE === 'correctif') { journal.diffusions = 0; journal.ecritures = [];
     await rpc(db, 'zeste_save_mine', { p_data: JSON.parse(readFileSync(path.join(RACINE, 'tests/essai/fixture-fictive.json'), 'utf8')) }, { uid: U }); return; }
   await db.exec(`delete from zeste.or_lots; delete from zeste.or_cours_jour; delete from zeste.or_cours_actuel;
