@@ -902,6 +902,66 @@
   .mn-sh-btn.main .ic{background:rgba(255,255,255,.22)}
   .mn-sh-btn .ic.wa{background:#25d366}
   .mn-sh-btn .ic.sms{background:#34c759}
+  /* ============ ACCUEIL (grille d'icônes façon iPhone) — remplace la barre d'onglets du bas ============ */
+  .tabs{display:none}                                  /* les boutons restent dans la page (navigation interne), mais ne sont plus affichés */
+  html.is-home .fab, html.is-home #progress, html.is-home #searchbar, html.is-home #homeBtn, html.is-home #magicBtn, html.is-home #gear{display:none}
+  html.is-home .topbar{min-height:44px}
+  html.sans-prog #progress{display:none}
+  .fab{bottom:calc(var(--safe-b) + 18px)}
+  .home-btn{position:fixed;left:50%;bottom:calc(var(--safe-b) + 14px);transform:translateX(-50%);z-index:30;
+    display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:26px;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--tabs-bg);color:var(--ink);font-weight:800;font-size:14px;
+    backdrop-filter:saturate(1.5) blur(14px);-webkit-backdrop-filter:saturate(1.5) blur(14px);
+    box-shadow:0 10px 30px rgba(80,60,120,.22);transition:transform .15s}
+  .home-btn:active{transform:translateX(-50%) scale(.94)}
+  .home-btn svg{width:20px;height:20px;fill:currentColor;opacity:.85}
+  html.kb-open .home-btn{display:none}
+  .home-hi{padding:10px 4px 0}
+  .home-hi .d{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.2px}
+  .home-hi h2{margin:2px 0 0;font-size:30px;font-weight:800;letter-spacing:-.6px}
+  .home-hi p{margin:6px 0 0;font-size:14.5px;font-weight:700;color:var(--muted)}
+  .home-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 6px;margin-top:26px;padding:0 2px}
+  .app-ic{border:none;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;
+    color:var(--ink);font-weight:700;font-size:12px;min-width:0;animation:appPop .42s cubic-bezier(.2,.9,.3,1.25) backwards;animation-delay:calc(var(--i,0) * 35ms)}
+  .app-ic .sq{position:relative;width:64px;height:64px;border-radius:17px;display:grid;place-items:center;
+    background:linear-gradient(160deg,var(--g1),var(--g2));
+    box-shadow:0 8px 18px -6px var(--g2), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -8px 14px rgba(0,0,0,.08);
+    transition:transform .16s, filter .16s}
+  .app-ic .sq::before{content:"";position:absolute;inset:0;border-radius:inherit;
+    background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 46%);pointer-events:none}
+  .app-ic .sq svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+  .app-ic .sq svg .f{fill:#fff;stroke:none}
+  .app-ic:active .sq{transform:scale(.88);filter:brightness(.88)}
+  .app-ic .lb{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .app-ic .bd{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:12px;
+    background:#ff3b30;color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+  @media(max-width:350px){ .app-ic .sq{width:58px;height:58px;border-radius:15px} .app-ic .sq svg{width:30px;height:30px} .home-grid{gap:20px 2px} }
+  @keyframes appPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+  /* ouverture d'une rubrique : elle grandit depuis son icône ; retour à l'accueil : léger recul */
+  .view.zoom-in{animation:zoomIn .36s cubic-bezier(.2,.85,.25,1) both}
+  @keyframes zoomIn{from{opacity:0;transform:scale(.3)}60%{opacity:1}to{opacity:1;transform:none}}
+  .view.home-in{animation:homeIn .3s ease both}
+  @keyframes homeIn{from{opacity:0;transform:scale(1.07)}to{opacity:1;transform:none}}
+  /* ============ DICTÉE VOCALE (tâches) ============ */
+  .field-wrap.avec-mic .field{padding-right:96px}
+  .field-wrap.avec-mic .field-emo{right:58px}
+  .mic-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:14px;border:none;cursor:pointer;
+    background:var(--soft);color:var(--purple);display:grid;place-items:center;transition:background .2s,color .2s}
+  .mic-btn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .mic-btn svg rect{fill:currentColor;stroke:none}
+  .mic-btn:active{transform:translateY(-50%) scale(.92)}
+  .mic-btn.actif{background:var(--red);color:#fff}
+  .mic-btn.actif::before, .mic-btn.actif::after{content:"";position:absolute;inset:0;border-radius:14px;border:2px solid var(--red);animation:micOnde 1.4s ease-out infinite;pointer-events:none}
+  .mic-btn.actif::after{animation-delay:.7s}
+  @keyframes micOnde{from{transform:scale(1);opacity:.7}to{transform:scale(1.7);opacity:0}}
+  .mic-etat{display:none;align-items:center;gap:8px;margin:8px 2px 0;font-size:13.5px;font-weight:700;color:var(--muted)}
+  .mic-etat.show{display:flex}
+  .mic-etat.ecoute{color:var(--red)}
+  .mic-barres{display:inline-flex;align-items:center;gap:3px;height:18px}
+  .mic-barres i{width:3px;height:6px;border-radius:2px;background:var(--red);animation:micBarre .9s ease-in-out infinite}
+  .mic-barres i:nth-child(2){animation-delay:.15s} .mic-barres i:nth-child(3){animation-delay:.3s} .mic-barres i:nth-child(4){animation-delay:.45s}
+  @keyframes micBarre{0%,100%{height:5px}50%{height:18px}}
 </style>
 </head>
 <body>
@@ -933,18 +993,21 @@
   <div class="conflict-bar" id="conflictBar" role="alert"></div>
   <div class="notif-banner" id="notifBanner">🔔 Autorise les notifications pour recevoir tes rappels.<button id="notifBtn">Activer</button></div>
   <main>
-    <div class="view active" id="view-todo"></div>
+    <div class="view active" id="view-home"></div>
+    <div class="view" id="view-todo"></div>
     <div class="view" id="view-shop"></div>
     <div class="view" id="view-film"></div>
     <div class="view" id="view-move"></div>
     <div class="view" id="view-menage"></div>
+    <div class="view" id="view-docs"></div>
   </main>
 </div>
 
 <button class="fab" id="fab">+</button>
+<button class="home-btn" id="homeBtn" aria-label="Revenir à l'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg>Accueil</button>
 
 <div class="tabs"><div class="tabs-inner">
-  <button class="tab t-todo active" data-tab="todo"><span class="ic">✅</span>À faire</button>
+  <button class="tab t-todo" data-tab="todo"><span class="ic">✅</span>À faire</button>
   <button class="tab t-shop" data-tab="shop"><span class="ic">🛒</span>Courses</button>
   <button class="tab t-film" data-tab="film"><span class="ic">🎬</span>Films</button>
   <button class="tab t-menage" data-tab="menage"><span class="ic">🧹</span>Ménage</button>
@@ -961,7 +1024,9 @@
   <div class="field-wrap">
     <input class="field" id="inp" placeholder="Ex : Sortir les poubelles" autocomplete="off" enterkeyhint="done" />
     <span class="field-emo" id="inpEmo"></span>
+    <button type="button" class="mic-btn" id="micBtn" aria-label="Dicter la tâche" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg></button>
   </div>
+  <div class="mic-etat" id="micEtat" aria-live="polite"></div>
 
   <!-- TODO options -->
   <div id="todoOpts">
@@ -1670,7 +1735,7 @@ function openGcal(t){
 }
 
 /* ============ RENDER ============ */
-let tab = 'todo';
+let tab = 'home';   // on démarre sur l'accueil (grille d'icônes)
 let todoCat = null; // null = aperçu des catégories ; sinon id de catégorie ouverte
 let curStore = (S.stores && S.stores[0]) ? S.stores[0].id : 'm1';
 function storeExists(id){ return S.stores && S.stores.some(s=>s.id===id); }
@@ -1696,7 +1761,7 @@ function playDing(){
 
 /* Rendu ciblé : seul l'onglet visible est redessiné ; les autres sont marqués « à refaire »
    et redessinés quand on y revient (avant, chaque action redessinait les 5 onglets). */
-const VIEWS = { todo:()=>renderTodo(), shop:()=>renderShop(), film:()=>renderFilms(), move:()=>renderMove(), menage:()=>renderMenage() };
+const VIEWS = { home:()=>renderHome(), todo:()=>renderTodo(), shop:()=>renderShop(), film:()=>renderFilms(), move:()=>renderMove(), menage:()=>renderMenage(), docs:()=>renderDocs() };
 let dirtyViews = new Set();
 function renderView(t){ if(!VIEWS[t]) return; VIEWS[t](); dirtyViews.delete(t); }
 function paint(){
@@ -2761,6 +2826,9 @@ function commitReorder(key, ids){
 }
 
 function renderProgress(){
+  document.documentElement.classList.toggle('is-home', tab==='home');
+  document.documentElement.classList.toggle('sans-prog', tab==='docs');
+  if(tab==='home' || tab==='docs'){ if(typeof updateTopBack==='function') updateTopBack(); return; }
   if(tab==='menage') return renderProgressMenage();
   let list = tab==='todo'? S.todos : tab==='film'? S.films : tab==='move'? [] : S.shop.filter(i=>itemStore(i)===curStore);
   if(tab==='todo' && todoCat){ const tc=S.todoCats.length?S.todoCats:[{id:'perso'}]; const f=tc[0].id; list=S.todos.filter(i=>catOrFirst(i.cat,tc,f)===todoCat); }
@@ -2819,21 +2887,65 @@ function toast(msg, ms){
 const mainEl = document.querySelector('main');
 // c'est la page entière qui défile (pas <main>) : position mémorisée séparément pour chaque onglet
 const tabScroll = {};
-document.querySelectorAll('.tab').forEach(b=>{
-  b.onclick = ()=>{
-    // taper l'onglet déjà actif → remonter en haut (réflexe iPhone)
-    if(tab === b.dataset.tab){ window.scrollTo({top:0, behavior:'smooth'}); return; }
-    tabScroll[tab] = window.scrollY;
-    tab = b.dataset.tab;
-    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-    document.getElementById('view-'+tab).classList.add('active');
-    if(dirtyViews.has(tab)) renderView(tab);
-    renderProgress();
-    window.scrollTo(0, tabScroll[tab]||0);
-  };
-});
+// Ouvre une rubrique (ou l'accueil). depuis = l'icône touchée : la rubrique grandit à partir d'elle.
+function openTab(id, depuis){
+  if(!VIEWS[id]) return;
+  // rubrique déjà ouverte → remonter en haut (réflexe iPhone)
+  if(tab === id){ window.scrollTo({top:0, behavior:'smooth'}); return; }
+  tabScroll[tab] = window.scrollY;
+  tab = id;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x.dataset.tab===id));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active','zoom-in','home-in'));
+  const v = document.getElementById('view-'+tab);
+  v.classList.add('active');
+  if(dirtyViews.has(tab) || tab==='home') renderView(tab);
+  renderProgress();
+  window.scrollTo(0, tab==='home' ? 0 : (tabScroll[tab]||0));
+  if(tab==='home'){ v.classList.add('home-in'); }
+  else if(depuis){
+    const r = depuis.getBoundingClientRect(), vr = v.getBoundingClientRect();
+    v.style.transformOrigin = (r.left + r.width/2 - vr.left)+'px '+(r.top + r.height/2 - vr.top)+'px';
+    v.classList.add('zoom-in');
+  }
+}
+document.querySelectorAll('.tab').forEach(b=>{ b.onclick = ()=>openTab(b.dataset.tab); });
+document.getElementById('homeBtn').onclick = ()=>openTab('home');
+
+/* ============ ACCUEIL ============ */
+// Une entrée par rubrique : pour en ajouter une, une ligne ici suffit (id = rubrique à ouvrir, ou action).
+const APPS = [
+  { id:'todo',   n:'À faire',   g:['#ffcf4a','#ff8a2b'], ic:'<circle cx="12" cy="12" r="8.6"/><path d="M8 12.4l2.7 2.7L16 9.6"/>',
+    badge:()=>S.todos.filter(t=>!t.done).length },
+  { id:'shop',   n:'Courses',   g:['#5fe394','#12a150'], ic:'<path d="M3 4.5h2.3l2.1 9.9a1 1 0 0 0 1 .8h8.4a1 1 0 0 0 1-.8L19.6 8H6.6"/><circle class="f" cx="9.6" cy="19" r="1.5"/><circle class="f" cx="16.8" cy="19" r="1.5"/>',
+    badge:()=>S.shop.filter(i=>!i.done).length },
+  { id:'film',   n:'Films',     g:['#b79bff','#7038e8'], ic:'<rect x="3" y="5" width="18" height="14" rx="3.2"/><path class="f" d="M10 9.2v5.6l4.8-2.8z"/>' },
+  { id:'menage', n:'Ménage',    g:['#6ee7d6','#0c9488'], ic:'<path d="M11 3.5l1.9 4.9 4.9 1.9-4.9 1.9L11 17.1l-1.9-4.9-4.9-1.9 4.9-1.9z"/><path d="M18.3 15.2l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>' },
+  { id:'docs',   n:'Documents', g:['#6fb4ff','#1f5fe0'], ic:'<path d="M3 7.6A2.6 2.6 0 0 1 5.6 5h3.3l2.1 2.3h7.4A2.6 2.6 0 0 1 21 9.9v7.5a2.6 2.6 0 0 1-2.6 2.6H5.6A2.6 2.6 0 0 1 3 17.4z"/><path d="M3.2 11h17.6"/>' },
+  { id:'move',   n:'Cartons',   g:['#a3b4e6','#5567b0'], ic:'<path d="M3.6 8L12 4l8.4 4v8L12 20l-8.4-4z"/><path d="M3.6 8L12 12l8.4-4M12 12v8"/>', si:()=>!!S.moveOn },
+  { id:'magic',  n:'Ajout rapide', g:['#ff9cc4','#e2407f'], ic:'<path class="f" d="M13.4 2.8L5 13.6h5.6L9.6 21.2 18.6 10h-6z"/>', action:()=>openMagic() },
+  { id:'reglages', n:'Réglages', g:['#b3b9c9','#636b7e'], ic:'<path d="M4.5 7h8M17.5 7h2M4.5 12h2M11.5 12h8M4.5 17h6M15.5 17h4"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="13" cy="17" r="2.3"/>', action:()=>openSettings() },
+];
+function renderHome(){
+  const el = document.getElementById('view-home'); if(!el) return;
+  const d = new Date(), h = d.getHours();
+  const salut = h<5 ? 'Bonne nuit' : h<18 ? 'Bonjour' : 'Bonsoir';
+  const nT = S.todos.filter(t=>!t.done).length, nC = S.shop.filter(i=>!i.done).length;
+  const resume = (nT||nC) ? [nT ? nT+' tâche'+(nT>1?'s':'')+' à faire' : '', nC ? nC+' article'+(nC>1?'s':'')+' à acheter' : ''].filter(Boolean).join(' · ') : 'Tout est à jour ✨';
+  let i = 0;
+  el.innerHTML = `<div class="home-hi"><div class="d">${(j=>j.charAt(0).toUpperCase()+j.slice(1))(d.toLocaleDateString('fr-FR',{weekday:'long', day:'numeric', month:'long'}))}</div><h2>${salut} 👋</h2><p>${resume}</p></div>
+    <div class="home-grid">` + APPS.filter(a=>!a.si || a.si()).map(a=>{
+      const b = a.badge ? a.badge() : 0;
+      return `<button class="app-ic" data-app="${a.id}" style="--i:${i++};--g1:${a.g[0]};--g2:${a.g[1]}" aria-label="${a.n}${b?' ('+b+')':''}">
+        <span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true">${a.ic}</svg>${b?`<span class="bd">${b>99?'99+':b}</span>`:''}</span><span class="lb">${a.n}</span></button>`;
+    }).join('') + `</div>`;
+  el.querySelectorAll('[data-app]').forEach(b=>{ b.onclick = ()=>{
+    const a = APPS.find(x=>x.id===b.dataset.app); if(!a) return;
+    if(a.action) return a.action();
+    openTab(a.id, b.querySelector('.sq'));
+  }; });
+}
+
+function renderDocs(){ document.getElementById('view-docs').innerHTML=''; }
 
 /* ============ RECHERCHE ============ */
 const searchEl = document.getElementById('search');
@@ -2926,12 +3038,58 @@ function openSheet(editItem=null, editKey=null){
     }
   }
 
+  micVisible(isTodo);
   bg.classList.add('open'); sheet.classList.add('open');
   updateFilmUI();
   // focus dans le même geste que le toucher sur « + » : condition pour qu'iOS ouvre le clavier
   if(!editItem){ try{ inp.focus({preventScroll:true}); }catch(e){ inp.focus(); } }
 }
-function closeSheet(){ bg.classList.remove('open'); sheet.classList.remove('open'); inp.blur(); editState=null; }
+function closeSheet(){ micStop(); bg.classList.remove('open'); sheet.classList.remove('open'); inp.blur(); editState=null; }
+
+/* ----- Dictée vocale d'une tâche -----
+   Reconnaissance vocale du navigateur (français). Le texte arrive dans le champ, on peut le corriger avant « Ajouter ».
+   Si le navigateur ne la propose pas (cas possible de l'appli installée sur l'écran d'accueil de l'iPhone), on ouvre le
+   clavier et on indique le micro du clavier : même résultat, sans rien promettre qui n'existe pas. */
+const MicReco = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const micBtn = document.getElementById('micBtn'), micEtat = document.getElementById('micEtat');
+let micRec = null, micBase = '';
+function micDire(txt, ecoute){
+  micEtat.classList.toggle('show', !!txt); micEtat.classList.toggle('ecoute', !!ecoute);
+  micEtat.innerHTML = txt ? (ecoute ? '<span class="mic-barres"><i></i><i></i><i></i><i></i></span>' : '') + '<span>'+txt+'</span>' : '';
+}
+function micVisible(oui){ micBtn.style.display = oui ? '' : 'none'; micBtn.parentNode.classList.toggle('avec-mic', !!oui); if(!oui){ micStop(); micDire(''); } }
+function micStop(){ if(micRec){ try{ micRec.stop(); }catch(e){} } }
+function micSecours(msg){ micDire(msg || 'Touche le 🎤 de ton clavier pour dicter.'); try{ inp.focus({preventScroll:true}); }catch(e){ inp.focus(); } }
+function micStart(){
+  if(micRec){ micStop(); return; }                      // deuxième appui = arrêter
+  if(!MicReco) return micSecours();
+  let r; try{ r = new MicReco(); }catch(e){ return micSecours(); }
+  r.lang = 'fr-FR'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+  micBase = inp.value.trim();
+  r.onstart = ()=>{ micBtn.classList.add('actif'); micBtn.setAttribute('aria-label','Arrêter la dictée'); micDire('Je t\'écoute… parle maintenant', true); };
+  r.onresult = ev=>{
+    let t = ''; for(let i=0;i<ev.results.length;i++) t += ev.results[i][0].transcript;
+    t = t.trim(); if(!t) return;
+    if(!micBase) t = t.charAt(0).toUpperCase() + t.slice(1);
+    inp.value = (micBase ? micBase+' ' : '') + t;
+    inp.dispatchEvent(new Event('input', {bubbles:true}));   // même traitement que la frappe (emoji, suggestions)
+  };
+  r.onerror = ev=>{
+    const c = ev && ev.error;
+    if(c==='not-allowed' || c==='service-not-allowed') micSecours('Micro refusé pour Zeste. Autorise-le dans les réglages, ou touche le 🎤 du clavier.');
+    else if(c==='no-speech') micDire('Je n\'ai rien entendu. Touche le micro pour réessayer.');
+    else if(c==='network') micDire('🌐 La dictée a besoin d\'internet.');
+    else if(c!=='aborted') micSecours('La dictée n\'est pas disponible ici : touche le 🎤 du clavier.');
+    r._err = true;
+  };
+  r.onend = ()=>{
+    micRec = null; micBtn.classList.remove('actif'); micBtn.setAttribute('aria-label','Dicter la tâche');
+    if(!r._err) micDire(inp.value.trim()!==micBase ? '✓ Vérifie le texte, corrige si besoin, puis « Ajouter ».' : '');
+  };
+  micRec = r;
+  try{ r.start(); }catch(e){ micRec = null; micSecours(); }
+}
+micBtn.onclick = micStart;
 document.getElementById('fab').onclick = ()=>{ if(tab==='move') return addCarton(); if(tab==='menage') return mnFab(); openSheet(); };
 bg.onclick = closeSheet;
 document.getElementById('topBack').onclick = ()=>{ if(tab==='menage') return mnFermer(); goBackTodo(); };
