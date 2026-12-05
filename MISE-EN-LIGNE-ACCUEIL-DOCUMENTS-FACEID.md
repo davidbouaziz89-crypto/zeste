@@ -27,3 +27,12 @@ Branches : Zeste `accueil-faceid-documents`, VALORA `faceid`. Rien n'est appliqu
 - Dictée : dans Safari, puis dans l'appli installée (si le micro de l'appli ne répond pas, le message renvoie au micro du clavier).
 - Documents : « Scanner » (appareil photo, 2 pages), photothèque, import depuis Fichiers, partage, téléchargement.
 - Première vraie session Face ID : vérifier que GoTrue accepte `generate_link` + `verify` derrière Kong (testé seulement contre un faux serveur d'authentification).
+
+## Journal — mise en ligne du 05/12/2026 (GO de David)
+
+- Sauvegardes : serveur `~/sauvegardes/zeste-20261205-214719` (rechargée et identique, copie sur le Mac) et `~/sauvegardes/valora-20261205-214741`.
+- Base (sous verrou, une transaction, essai à blanc d'abord) : 6 tables et 17 fonctions créées ; aucune fonction `zeste_passkey_*` ouverte à anon/authenticated/PUBLIC, aucune `zeste_doc_*` ouverte à anon/PUBLIC ; RLS partout, aucun droit direct sur les tables.
+- Fonction `zeste-passkey` installée sans redémarrage (sauvegarde `.sauvegardes-zeste/20261205-225020`, elle n'existait pas) : 200 avec l'origine github.io, 403 sans origine ou origine étrangère, 401 sans session.
+- Zeste `main` = afa8533 (étiquette de retour `zeste-avant-accueil-faceid` = 066d240), cache `zeste-v5` ; VALORA `main` = 5ca1039 (étiquette `valora-avant-faceid` = 7de942f), cache `valora-v4`. En ligne vers 21:51 UTC.
+- Contrôles après publication : pages en ligne identiques au dépôt, pdf.js servi en `text/javascript`, les deux applis chargées en simulateur iPhone sans erreur, appels documents refusés en anonyme, service de connexion par mot de passe répondant normalement (code de connexion inchangé), données de Zeste et de VALORA identiques aux empreintes de la sauvegarde.
+- Reste à David : essais sur iPhone (Face ID réel, dictée, photo et scan, documents).
