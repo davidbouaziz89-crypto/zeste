@@ -18,6 +18,7 @@ import path from 'node:path';
 import { nouvelleBase, creerUtilisateur, rpc, RACINE, DEJA_EN_PROD, lireSql } from '../or/pg-local.mjs';
 import { traiter, ajouterJours } from '../../supabase/functions/zeste-or-cours/index.ts';
 import { traiter as traiterMenage } from '../../supabase/functions/zeste-menage-traduction/index.ts';
+import { traiter as traiterPasskey } from '../../supabase/functions/zeste-passkey/index.ts';
 
 const PORT = Number(process.argv[2] || 8765);
 const U = '44444444-4444-4444-8444-444444444444';
@@ -74,7 +75,10 @@ async function appelRpc(nom, args, auth){
 }
 const fauxReseau = async (url, init = {}) => {
   const u = new URL(url), h = init.headers || {};
-  if (u.pathname === '/auth/v1/user') return new Response('{}', { status: uidDe(h.Authorization) ? 200 : 401 });
+  if (u.pathname === '/auth/v1/user') { const id = uidDe(h.Authorization); return new Response(JSON.stringify(id ? { id, email: 'essai@zeste.local' } : {}), { status: id ? 200 : 401 }); }
+  // faux serveur d'authentification pour Face ID : lien à usage unique puis session du compte d'essai
+  if (u.pathname === '/auth/v1/admin/generate_link') return new Response(JSON.stringify(h.Authorization === 'Bearer cle-service' ? { hashed_token: 'jeton-unique-essai', id: U } : {}), { status: h.Authorization === 'Bearer cle-service' ? 200 : 401 });
+  if (u.pathname === '/auth/v1/verify') return new Response(JSON.stringify({ access_token: 'jeton-' + U, refresh_token: 'rafraichir-essai', expires_in: 3600, user: { id: U } }));
   if (u.pathname.startsWith('/rest/v1/rpc/')) {
     try { const r = await appelRpc(u.pathname.split('/').pop(), JSON.parse(init.body || '{}'), h.Authorization); return new Response(r == null ? '' : JSON.stringify(r)); }
     catch (e) { return new Response(JSON.stringify({ message: e.message }), { status: 400 }); }
@@ -165,6 +169,7 @@ window.supabase = { createClient(){
       onAuthStateChange(cb){ ec.push(cb); setTimeout(()=>cb(co()?'INITIAL_SESSION':'SIGNED_OUT', co()?session:null), 0); return { data:{ subscription:{ unsubscribe(){} } } }; },
       async getSession(){ return { data:{ session: co()?session:null } }; },
       async signInWithPassword(){ localStorage.removeItem('bouchon_deconnecte'); ec.forEach(cb=>cb('SIGNED_IN', session)); return { data:{ session, user:U }, error:null }; },
+      async setSession(j){ if(!j || j.access_token !== session.access_token) return { error:{ message:'session refusée' } }; localStorage.removeItem('bouchon_deconnecte'); ec.forEach(cb=>cb('SIGNED_IN', session)); return { data:{ session }, error:null }; },
       async signOut(){ localStorage.setItem('bouchon_deconnecte','1'); ec.forEach(cb=>cb('SIGNED_OUT', null)); return { error:null }; },
     },
     async rpc(nom, args){
@@ -228,6 +233,12 @@ http.createServer(async (req, res) => {
         if (/^zeste_save_mine/.test(nom)) journal.ecritures.push({ nom, refus: e.message });
         res.writeHead(400, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ message: e.message }));
       }
+    }
+    if (u.pathname === '/functions/v1/zeste-passkey') {   // VRAIE fonction Face ID ; origines autorisées = ce serveur d'essai
+      const corps = await lireCorps(req);
+      const r = await traiterPasskey(new Request('http://local' + u.pathname, { method: req.method, headers: req.headers, body: req.method === 'POST' ? corps : undefined }),
+        { ...ENV, ORIGINES: ['http://localhost:' + PORT, 'http://127.0.0.1:' + PORT] }, fauxReseau);
+      res.writeHead(r.status, Object.fromEntries(r.headers)); return res.end(await r.text());
     }
     if (u.pathname === '/functions/v1/zeste-or-cours') {
       const corps = await lireCorps(req);
