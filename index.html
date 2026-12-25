@@ -104,23 +104,13 @@
   .brand h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.4px;
     background:linear-gradient(120deg,#ff9f45,#f5b800 40%,#ff6b9d);-webkit-background-clip:text;background-clip:text;color:transparent}
   .brand .logo{font-size:21px;filter:drop-shadow(0 3px 4px rgba(245,184,0,.45));animation:bob 3.5s ease-in-out infinite}
-  /* état de la synchro (en attente / synchronisé / échec / conflit) */
+  /* état de la synchro (en attente / synchronisé / échec) */
   .sync-st{border:none;background:none;font-size:12px;font-weight:800;color:var(--muted);padding:0 6px;min-height:44px;
     display:none;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
   .sync-st.show{display:inline-flex}
   .sync-st .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
   .sync-st.ok .dot{background:var(--green)} .sync-st.wait .dot{background:var(--orange)}
   .sync-st.fail{color:var(--red)} .sync-st.fail .dot{background:var(--red)}
-  .sync-st.conflict{color:var(--red)} .sync-st.conflict .dot{background:var(--red)}
-  .conflict-bar{display:none;margin:8px 16px 0;padding:12px 14px;border-radius:16px;border:2px solid var(--red);
-    background:var(--card);font-size:13.5px;font-weight:700;line-height:1.4}
-  .conflict-bar.show{display:block}
-  .conflict-bar .cb-btns{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-  .conflict-bar button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--chip);color:var(--ink);
-    font-weight:800;font-size:14px;cursor:pointer;padding:8px 10px}
-  .conflict-bar small{display:block;color:var(--muted);font-weight:600;margin-top:4px}
-  .conflict-bar .cf-list{max-height:30vh;overflow:auto;margin-top:4px}
-  .conflict-bar .cf-lost{color:var(--red);font-weight:800}
   .bk-it{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;background:var(--card);font-size:14px}
   .bk-it .bk-h{font-weight:800}
   .bk-it .bk-s{color:var(--muted);font-weight:600;font-size:13px;margin-top:2px}
@@ -1101,7 +1091,6 @@
     </div>
   </header>
 
-  <div class="conflict-bar" id="conflictBar" role="alert"></div>
   <div class="notif-banner" id="notifBanner">🔔 Autorise les notifications pour recevoir tes rappels.<button id="notifBtn">Activer</button></div>
   <main>
     <div class="view active" id="view-home"></div>
@@ -1281,7 +1270,7 @@
   <!-- Copies de secours (versions écartées) -->
   <div class="share-box" id="backupBox" style="margin-top:14px;background:var(--soft);border-color:var(--line)">
     <div class="share-h">🛟 Copies de secours</div>
-    <p class="set-hint" style="margin-top:2px">Versions écartées lors d'un conflit, d'un refus du serveur ou d'un changement de compte. Gardées sur ce téléphone seulement (5 dernières).</p>
+    <p class="set-hint" style="margin-top:2px">Versions mises de côté lors d'une fusion, d'un refus du serveur ou d'un changement de compte. Gardées sur ce téléphone seulement (5 dernières).</p>
     <div id="backupList"></div>
   </div>
 
@@ -1919,10 +1908,12 @@ function sampleState(){
 function saveLocal(){ localStorage.setItem('zeste', JSON.stringify(S)); }
 let cloudTimer=null;
 // clés de synchro conservées dans le téléphone
-const ACCT_KEY='zeste_acct', PEND_KEY='zeste_pending', SYNC_KEY='zeste_sync';
+const ACCT_KEY='zeste_acct', PEND_KEY='zeste_pending', SYNC_KEY='zeste_sync', BASE_KEY='zeste_base', ENVOI_KEY='zeste_envoi';
 function save(){
   saveLocal();
   if(cloud.applying) return;
+  // simple réaffichage, rien n'a changé depuis la dernière synchro : rien à envoyer
+  if(!isPending() && syncMeta().hash===hashState(S)) return;
   // appareil rattaché à un compte : la modification est « en attente » jusqu'à confirmation du serveur,
   // même si l'appli est fermée entre-temps (marque conservée dans le téléphone)
   if(cloud.on || localStorage.getItem(ACCT_KEY)){ markPending(); setSyncState(); }
@@ -3793,7 +3784,7 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) checkDue
 const SB_URL = 'https://api.srv.proformationplus.fr';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzg2Mzc3NDc1LCJleHAiOjIxMDE3Mzc0NzV9.Xobp4fkCDcPTv5qxLf_9doMp6SbnR6OFv-ml3zTXGFM';
 const VAPID_PUBLIC = 'BLDGxQtXSyTO93YpjbQxE5MUv2o5YFgF0OWa5dnp52DsvJG5-DocBZ0WFN2qcQv3l4lK108ali0yYUfqEnfzgvw';
-const cloud = { sb:null, on:false, id:null, email:null, chan:null, applying:false, v2:undefined, conflict:null };
+const cloud = { sb:null, on:false, id:null, email:null, chan:null, applying:false, v2:undefined };
 
 function urlB64ToUint8(b64){
   const pad='='.repeat((4-b64.length%4)%4);
@@ -3840,7 +3831,11 @@ async function onLogin(user){
   if(cloud.on && cloud.id===user.id){ updateShareUI(); return; }
   // autre compte que celui rattaché à cet appareil : on ne lui envoie pas les modifications de l'ancien
   const prev = localStorage.getItem(ACCT_KEY);
-  if(prev && prev!==user.id){ backupState(S, 'changement de compte'); clearPending(); localStorage.removeItem(SYNC_KEY); }
+  const uidBase = baseUid();
+  if((prev && prev!==user.id) || (uidBase && uidBase!==user.id)){
+    backupState(S, 'changement de compte'); clearPending(); localStorage.removeItem(BASE_KEY);
+    setSyncMeta({etranger:true});   // listes d'un autre compte : jamais fusionnées avec celles-ci
+  }
   localStorage.setItem(ACCT_KEY, user.id);
   cloud.on = true; cloud.id = user.id; cloud.email = user.email;
   subscribeChan();
@@ -3862,10 +3857,10 @@ function subscribeChan(){
   if(cloud.chan){ try{ cloud.sb.removeChannel(cloud.chan); }catch(e){} cloud.chan=null; }
   clearInterval(pollT); pollT = setInterval(pollRev, POLL_MS);
 }
-const POLL_MS = 20000;            // appli ouverte : vérification toutes les 20 s
+const POLL_MS = 5000;             // appli ouverte : vérification toutes les 5 s (un simple numéro)
 let pollT = null, pollFullAt = 0;
 async function pollRev(){
-  if(!cloud.on || !cloud.sb || document.hidden || cloud.conflict || pushing || pulling) return;
+  if(!cloud.on || !cloud.sb || document.hidden || pushing || pulling) return;
   if(cloud.noRev || cloud.v2===false){
     // serveur pas encore à jour (zeste_rev_mine absente) : relecture complète, au plus toutes les 60 s
     if(Date.now() - pollFullAt < 60000) return;
@@ -3883,7 +3878,7 @@ async function pollRev(){
    - renvoyer le même état ne peut pas dupliquer un remboursement (état complet + identifiants uniques,
      doublons refusés par zeste.verif_remboursements) ;
    - avant d'écraser quoi que ce soit, on compare au dernier état connu du serveur : s'il a changé ailleurs
-     pendant qu'on avait du local non envoyé → CONFLIT affiché, aucune fusion automatique ;
+     pendant qu'on avait du local non envoyé → FUSION AUTOMATIQUE (voir plus bas), puis envoi du résultat ;
    - garantie complète (sans fenêtre de course) seulement avec la version serveur v2 (sql/zeste-sync-v2.sql),
      utilisée automatiquement si elle est présente. */
 function hasContent(d){ return !!(d && (d.todos||d.shop||d.films||d.debts)); }
@@ -3899,7 +3894,7 @@ function setSyncMeta(m){ localStorage.setItem(SYNC_KEY, JSON.stringify(Object.as
 function isPending(){ return !!localStorage.getItem(PEND_KEY); }
 function pendRec(){ try{ return JSON.parse(localStorage.getItem(PEND_KEY))||null; }catch(e){ return null; } }
 function markPending(){ if(!isPending()) localStorage.setItem(PEND_KEY, JSON.stringify({since:Date.now(), sent:[]})); }
-function clearPending(){ localStorage.removeItem(PEND_KEY); }
+function clearPending(){ localStorage.removeItem(PEND_KEY); localStorage.removeItem(ENVOI_KEY); }
 // empreintes des états déjà envoyés par cet appareil (conservées avec la marque « en attente ») :
 // si la réponse du serveur s'est perdue, le serveur contient NOTRE envoi — ce n'est pas un conflit
 function noteSent(h){ const p = pendRec()||{since:Date.now()}; const s = (p.sent||[]).filter(x=>x!==h); s.push(h); p.sent = s.slice(-8); localStorage.setItem(PEND_KEY, JSON.stringify(p)); }
@@ -3910,7 +3905,7 @@ function isSampleOnly(d){
   const smp = sampleState(), txt = x=>x.txt||x.title||x.name||'';
   return ['todos','shop','films','debts'].every(k=>{ const ok = new Set((smp[k]||[]).map(txt)); return (d[k]||[]).every(x=>ok.has(txt(x))); });
 }
-// copie de secours (5 dernières) de la version écartée lors d'un conflit, d'un refus serveur ou d'un changement de compte ;
+// copie de secours (5 dernières) de la version mise de côté lors d'une fusion, d'un refus serveur ou d'un changement de compte ;
 // renvoie false si le téléphone n'a plus la place de la garder
 function backupState(data, reason){
   if(!hasItems(data)) return true;
@@ -3921,14 +3916,13 @@ function backupState(data, reason){
   }
   console.warn('backup impossible : stockage plein'); return false;
 }
-let syncFail = null, pushing = false, pushAgain = false, pulling = false, retryT = null, retryN = 0;
+let refus = 0, syncFail = null, pushing = false, pushAgain = false, pulling = false, retryT = null, retryN = 0;
 function setSyncState(){
   const el = document.getElementById('syncSt'), tx = document.getElementById('syncTxt'); if(!el) return;
   const linked = cloud.on || !!localStorage.getItem(ACCT_KEY);
   let cls = '', txt = '';
   if(!linked){ el.className = 'sync-st'; return; }
-  if(cloud.conflict){ cls='conflict'; txt='Conflit à régler'; }
-  else if(syncFail && isPending()){ cls='fail'; txt='Échec · réessai'; }
+  if(syncFail && isPending()){ cls='fail'; txt='Échec · réessai'; }
   else if(isPending()){ cls='wait'; txt = (navigator.onLine===false || !cloud.on) ? 'Hors ligne · en attente' : 'Envoi…'; }
   else { cls='ok'; txt='Synchronisé'; }
   el.className = 'sync-st show '+cls; tx.textContent = txt;
@@ -3937,7 +3931,7 @@ function setSyncState(){
 function scheduleRetry(){
   clearTimeout(retryT);
   const d = [3,10,30,60,120][Math.min(retryN,4)]*1000; retryN++;
-  retryT = setTimeout(()=>{ if(cloud.on && isPending() && !cloud.conflict) cloudPull(); }, d);
+  retryT = setTimeout(()=>{ if(cloud.on && isPending()) cloudPull(); }, d);
 }
 function syncError(e){ return (e && (e.message||e.msg||e.error_description)) || String(e||'erreur inconnue'); }
 function isMissingFn(e){ return !!e && (e.code==='PGRST202' || /could not find the function|does not exist/i.test(e.message||'')); }
@@ -3951,17 +3945,23 @@ async function loadRemote(){
   const r = await cloud.sb.rpc('zeste_load_mine'); if(r.error) throw r.error;
   return { data: r.data||null, rev: null };
 }
+// reprend l'état du serveur (rien à envoyer d'ici)
 function applyRemote(data, rev, rh){
   if(!hasContent(data)) return;
-  cloud.applying=true; S=data; ensureShape(); saveLocal(); render(); cloud.applying=false;
-  setSyncMeta({hash: rh || hashState(data), rev: rev==null?null:rev});
-  clearPending(); syncFail=null; setSyncState(); flashSync();
+  remplacer(data);
+  poserBase(data, rh || hashState(data), rev);
+  clearPending(); syncFail=null; setSyncState(); flashSync(); repeindre();
+}
+function remplacer(etat){
+  cloud.applying = true;
+  try{ adopter(S, clone(etat)); ensureShape(); saveLocal(); } finally { cloud.applying = false; }
 }
 // une seule lecture et un seul envoi à la fois (sinon une lecture lente pourrait ramener un numéro de version périmé)
 async function cloudPull(){
-  if(!cloud.on || !cloud.sb || cloud.conflict) return;
+  if(!cloud.on || !cloud.sb) return;
   if(pushing){ pushAgain = true; return; }
   if(pulling) return;
+  if(occupe()){ reporterPull(); return; }
   pulling = true;
   try{ await pullOnce(); } finally { pulling = false; }
 }
@@ -3969,30 +3969,41 @@ async function pullOnce(){
   let r;
   try{ r = await loadRemote(); }
   catch(e){ console.warn('load', e); syncFail = syncError(e); setSyncState(); if(isPending()) scheduleRetry(); else toast('⚠️ Synchro indisponible'); return; }
-  if(!hasContent(r.data)){ cloudPush(); return; } // compte neuf → on y met le contenu local actuel
   if(pushing){ pushAgain = true; return; }         // un envoi a démarré pendant la lecture : il fait foi
-  const meta = syncMeta(), rh = hashState(r.data);
-  if(!isPending()){
+  if(!hasContent(r.data)){ setSyncMeta({hash:null, rev:r.rev}); markPending(); cloudPush(); return; } // compte neuf → on y met le contenu local actuel
+  if(occupe()){ reporterPull(); return; }
+  const meta = syncMeta(), rh = hashState(r.data), h = hashState(S);
+  // listes d'un autre compte, ou seulement le contenu d'exemple d'une première installation : on prend le serveur
+  if(meta.etranger){ if(isPending()) backupState(S, 'changement de compte'); applyRemote(r.data, r.rev, rh); return; }
+  if(!meta.hash && isSampleOnly(S) && !(S.menage||[]).length && !(S.cartons||[]).length){ applyRemote(r.data, r.rev, rh); return; }
+  if(rh===h){ poserBase(r.data, rh, r.rev); clearPending(); syncFail=null; retryN=0; setSyncState(); return; }
+  // le serveur en est resté à notre dernière synchro, ou contient notre propre envoi (réponse perdue) : c'est lui la base
+  let base = baseLire();
+  if(wasSent(rh) || (!base && meta.hash===rh)) base = r.data;
+  const modifie = base ? (hashState(base)!==h || (isPending() && !!envoiLire())) : isPending();
+  if(!modifie){
     // 1re synchro de cet appareil (ou ancienne version de l'appli avant) : le contenu local différent est mis de côté, pas perdu
-    if(!meta.hash && rh!==hashState(S) && hasItems(S) && !isSampleOnly(S)) backupState(S, 'contenu de cet appareil avant sa 1re synchro');
+    if(!meta.hash && hasItems(S)) backupState(S, 'contenu de cet appareil avant sa 1re synchro');
     applyRemote(r.data, r.rev, rh); return;
   }
-  // du local n'a pas été confirmé par le serveur : on ne l'écrase JAMAIS en silence
-  if(rh===hashState(S)){ setSyncMeta({hash:rh, rev:r.rev}); clearPending(); syncFail=null; setSyncState(); return; }
-  // le serveur n'a pas bougé depuis notre dernière synchro, ou il contient notre propre envoi (réponse perdue)
-  const unchanged = wasSent(rh) || ((cloud.v2 && meta.rev!=null) ? r.rev===meta.rev : (!!meta.hash && rh===meta.hash));
-  if(unchanged){ setSyncMeta({hash:rh, rev:r.rev}); cloudPush(); return; }
-  enterConflict(r.data, r.rev, rh);
+  // modifié ici ET (peut-être) ailleurs : fusion automatique, puis envoi du résultat
+  const f = fusionner(base, S, r.data, envoiLire());
+  if(f.notes.length) backupState(r.data, 'fusion automatique, valeurs de l\'autre appareil : '+f.notes.slice(0,6).join(' ; ').slice(0,400));
+  remplacer(f.etat);
+  poserBase(r.data, rh, r.rev);
+  clearPending(); syncFail = null;
+  const aEnvoyer = hashState(S)!==rh; if(aEnvoyer) markPending();
+  setSyncState(); repeindre();
+  if(aEnvoyer) cloudPush();
 }
 async function cloudPush(){
-  if(!cloud.on || !cloud.sb || cloud.conflict) return;
+  if(!cloud.on || !cloud.sb || !isPending()) return;   // rien de modifié : rien à envoyer
   if(pushing){ pushAgain = true; return; }
   pushing = true; clearTimeout(cloudTimer);
   let next = null;
   try{ next = await pushOnce(); }
   catch(e){ console.warn('push', e); }
   finally{ pushing = false; }
-  if(cloud.conflict){ pushAgain = false; return; }
   if(next==='pull'){ pushAgain = false; cloudPull(); return; }
   if(next==='again' || pushAgain){ pushAgain = false; cloudPush(); } // modifié pendant l'envoi : on renvoie la dernière version
 }
@@ -4000,6 +4011,7 @@ async function cloudPush(){
 async function pushOnce(){
   const snap = clone(S), h = hashState(snap), meta = syncMeta();
   noteSent(h);
+  try{ localStorage.setItem(ENVOI_KEY, JSON.stringify(snap)); }catch(e){}
   try{
     let newRev = null;
     if(cloud.v2){
@@ -4012,14 +4024,14 @@ async function pushOnce(){
       if(cloud.v2) return 'again'; // v2 détectée entre-temps
       if(hasContent(cur.data)){
         const rh = hashState(cur.data);
-        if(rh!==h && rh!==meta.hash && !wasSent(rh)){ enterConflict(cur.data, null, rh); return null; }
+        if(rh!==h && rh!==meta.hash && !wasSent(rh)) return 'pull';
       }
       const r = await cloud.sb.rpc('zeste_save_mine', { p_data:snap });
       if(r.error) throw r.error;
     }
-    setSyncMeta({hash:h, rev:newRev});
-    if(hashState(S)===h) clearPending(); // rien n'a changé pendant l'envoi
-    syncFail = null; retryN = 0; setSyncState();
+    poserBase(snap, h, newRev);
+    clearPending(); if(hashState(S)!==h) markPending(); // modifié pendant l'envoi : reste à envoyer
+    syncFail = null; retryN = 0; refus = 0; setSyncState();
     syncReminders(); // met à jour les rappels côté serveur (push appli fermée)
     return null;
   }catch(e){
@@ -4029,44 +4041,201 @@ async function pushOnce(){
     if(/Remboursement refus/.test(msg)){
       // refus du contrôle serveur : copie de secours du local, puis réalignement sur le serveur
       backupState(S, 'refusée par le serveur : '+msg.slice(0,120)); clearPending(); toast('⚠️ '+msg+' (copie dans ⚙️ Réglages)', 5000);
+      if(++refus>2){ syncFail = msg; markPending(); setSyncState(); scheduleRetry(); return null; } // jamais de boucle de refus
       return 'pull';
     }
-    if(/Conflit de synchronisation/.test(msg)){
-      try{
-        const cur = await loadRemote(), rh = hashState(cur.data);
-        // le serveur contient déjà exactement cet envoi (réponse précédente perdue)
-        if(rh===h){ setSyncMeta({hash:h, rev:cur.rev}); if(hashState(S)===h) clearPending(); syncFail=null; retryN=0; setSyncState(); return hashState(S)===h ? null : 'again'; }
-        if(!hasContent(cur.data)){ setSyncMeta({hash:null, rev:null}); return 'again'; }
-        // le serveur contient un de NOS envois précédents, ou l'état connu avant le passage en v2
-        if(wasSent(rh) || (meta.rev==null && meta.hash===rh)){ setSyncMeta({hash:rh, rev:cur.rev}); return 'again'; }
-        enterConflict(cur.data, cur.rev, rh); return null;
-      }catch(_){ syncFail = msg; setSyncState(); scheduleRetry(); return null; }
-    }
+    if(/Conflit de synchronisation/.test(msg)) return 'pull'; // l'autre appareil a enregistré entre-temps : on relit et on fusionne
     syncFail = msg; setSyncState(); scheduleRetry(); // réseau, serveur indisponible… : on garde le local et on réessaie
     return null;
   }
 }
 
-/* ----- conflit : les deux versions sont montrées, l'utilisateur choisit, l'autre est sauvegardée ----- */
-function repaySet(d){
-  const m = {};
-  ((d&&d.debts)||[]).forEach(x=>repaysOf(x).forEach(r=>{ m[r.id] = {id:r.id, who:whoOf(x), cur:curOf(x), amount:+r.amount||0, date:r.date}; }));
-  return m;
+/* ============ FUSION AUTOMATIQUE (à trois versions) ============
+   base = dernier état commun avec le serveur, loc = cet appareil, dist = le serveur (l'autre appareil).
+   Élément par élément (identifiant), puis champ par champ : ce qui n'a changé que d'un côté est repris tel quel.
+   - ajouté d'un côté → gardé ; même article ajouté des deux côtés → une seule ligne ;
+   - supprimé d'un côté → supprimé, SAUF si l'autre appareil en a changé le contenu entre-temps (rien n'est perdu) ;
+   - même champ changé différemment des deux côtés → la valeur de cet appareil est gardée, l'autre est notée
+     (copie de secours) ;
+   - sans base (1re synchro après la mise à jour) : réunion des deux versions, aucune suppression.
+   Les prêts (debts) sont figés : toujours ceux du serveur. Bloc sans accès à l'écran : tests/sync/fusion.test.mjs. */
+const FUS_REGLAGES = ['stores','shopCats','todoCats','rooms'];
+const fusTxt = s => String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+// même élément créé sur les deux appareils : clé de rapprochement (null = jamais rapproché)
+const FUS_CLES = {
+  stores: x=>fusTxt(x.n)||null, shopCats: x=>fusTxt(x.n)||null, todoCats: x=>fusTxt(x.n)||null, rooms: x=>fusTxt(x.n)||null,
+  shop: x=>x.done ? null : fusTxt(x.txt)+'|'+x.store,
+  todos: x=>x.done ? null : [fusTxt(x.txt), x.cat, x.due||'', x.repeat||'none', (x.subs||[]).map(s=>fusTxt(s.txt)+!!s.done).join('/')].join('|'),
+  films: x=>x.tmdbId ? (x.type||'movie')+'#'+x.tmdbId : fusTxt(x.txt)+'|'+(x.type||'movie')+'|'+(x.year||''),
+  taches: x=>fusTxt(x.fr)||null, items: x=>fusTxt(x.txt)||null, subs: x=>fusTxt(x.txt)||null,
+};
+// changements qui n'empêchent pas une suppression faite sur l'autre appareil
+const FUS_LEGERS = new Set(['notified','cat','store','plat','room','maj','ts','envoye','emo']);
+function fusEgal(a,b){ return canon(a)===canon(b); }
+function fusListeIds(v){ return Array.isArray(v) && v.every(x=>x && typeof x==='object' && x.id!=null); }
+function fusObj(v){ return !!v && typeof v==='object' && !Array.isArray(v); }
+function fusImportant(avant, apres){
+  return Object.keys(Object.assign({}, avant, apres)).some(k=>{
+    if(FUS_LEGERS.has(k) || fusEgal(avant[k], apres[k])) return false;
+    if(k==='done') return !apres.done && !apres.rec;                        // coché ailleurs : la suppression gagne
+    if(k==='due') return !(avant.repeat && avant.repeat!=='none');          // rappel répété avancé tout seul
+    return true;
+  });
 }
+function fusVal(b, l, r, e, nom, qui, ctx){
+  if(fusEgal(l,r)) return r;
+  // liste revenue ici à son point de départ APRÈS un envoi sans réponse : l'ajout annulé ne doit pas réapparaître
+  const annule = e!==undefined && fusListeIds(l) && fusListeIds(r) && !fusEgal(e,b);
+  if(b!==undefined && !annule){ if(fusEgal(l,b)) return r; if(fusEgal(r,b)) return l; }
+  if(l===undefined) return r;
+  if(r===undefined) return l;
+  if(fusListeIds(l) && fusListeIds(r)) return fusListe(fusListeIds(b)?b:[], l, r, fusListeIds(e)?e:[], nom, ctx);
+  if(fusObj(l) && fusObj(r)) return fusObjet(fusObj(b)?b:undefined, l, r, fusObj(e)?e:undefined, nom, ctx);
+  if(!['history','catLearn','emo','enDe'].includes(nom) && !ctx.muet) ctx.notes.push((qui?'« '+qui+' » : ':'')+'« '+String(r)+' » remplacé par « '+String(l)+' »');
+  return l;
+}
+function fusObjet(b, l, r, e, nom, ctx){
+  const o = {}, muet = ctx.muet; if(nom==='history' || nom==='catLearn') ctx.muet = true;
+  const qui = String(r.txt||r.n||r.fr||r.date||'').slice(0,40);
+  new Set([...Object.keys(r), ...Object.keys(l)]).forEach(k=>{
+    let v;
+    if((k==='maj' || k==='ts') && l[k] && r[k]) v = Math.max(l[k], r[k]);
+    else if(k==='count') v = b ? Math.max(0, (+l.count||0)+(+r.count||0)-(+b.count||0)) : Math.max(+l.count||0, +r.count||0);
+    else if(k==='due' || k==='notified' || k==='envoye') return;             // traités ensemble ci-dessous
+    else v = fusVal(b&&b[k], l[k], r[k], e&&e[k], k, qui, ctx);
+    if(v!==undefined) o[k] = v;
+  });
+  // rappel : la date et la marque « déjà notifié » viennent du même appareil
+  if('due' in l || 'due' in r || 'notified' in l || 'notified' in r){
+    const cl = !b || !fusEgal(l.due,b.due), cr = !b || !fusEgal(r.due,b.due);
+    let c;
+    if(fusEgal(l.due, r.due)) c = { due:r.due, notified: !!(l.notified||r.notified) };
+    else if(!cl) c = r;
+    else if(!cr) c = l;
+    else if(b && b.repeat && b.repeat!=='none') c = (+l.due||0) >= (+r.due||0) ? l : r;   // rappel répété : la prochaine échéance
+    else c = { due: fusVal(b&&b.due, l.due, r.due, undefined, 'due', qui, ctx), notified: l.notified };
+    if(c.due!==undefined) o.due = c.due;
+    if(c.notified!==undefined) o.notified = c.notified;
+  }
+  // liste de ménage : « envoyée » seulement si le résultat est exactement la version envoyée
+  if('envoye' in l || 'envoye' in r) o.envoye = fusEgal(l.envoye,r.envoye) ? r.envoye : fusEgal(o.taches,l.taches) && !fusEgal(l.taches,r.taches) ? l.envoye
+    : fusEgal(o.taches,r.taches) && !fusEgal(l.taches,r.taches) ? r.envoye : fusEgal(l.taches,r.taches) ? (l.envoye||r.envoye) : null;
+  ctx.muet = muet;
+  return o;
+}
+function fusListe(b, l, r, e, nom, ctx){
+  const parId = a=>new Map(a.map(x=>[x.id,x]));
+  const B = parId(b), R = parId(r), E = parId(e); let L = parId(l);
+  // même élément ajouté des deux côtés : on garde celui du serveur
+  const cle = FUS_CLES[nom], double = {};
+  if(cle){
+    const libres = r.filter(x=>!B.has(x.id) && !L.has(x.id));
+    l = l.map(x=>{
+      if(B.has(x.id) || R.has(x.id)) return x;
+      const c = cle(x); if(c===null) return x;
+      const i = libres.findIndex(y=>cle(y)===c); if(i<0) return x;
+      const y = libres.splice(i,1)[0], o = Object.assign({}, x, y);
+      if(x.qty || y.qty) o.qty = Math.max(x.qty||1, y.qty||1);
+      if(nom==='films'){ o.done = !!(x.done||y.done); o.rating = Math.max(x.rating||0, y.rating||0); if(!o.plat) o.plat = x.plat||''; }
+      double[y.id] = o; if(ctx.alias[nom]) ctx.alias[nom][x.id] = y.id;
+      return o;
+    });
+    L = parId(l);
+  }
+  const res = new Map();
+  new Set([...R.keys(), ...L.keys()]).forEach(id=>{
+    const x = L.get(id), y = R.get(id), z = B.get(id);
+    if(double[id]) res.set(id, double[id]);
+    else if(x && y) res.set(id, fusEgal(x,y) ? y : z && fusEgal(x,z) ? y : z && fusEgal(y,z) ? x : fusObjet(z, x, y, E.get(id), nom, ctx));
+    else if(x){ if(!z || fusImportant(z,x)) res.set(id, x); }                 // absent du serveur
+    else { const connu = z || E.get(id); if(!connu || fusImportant(connu,y)) res.set(id, y); } // absent d'ici
+  });
+  // ordre : celui de l'appareil qui a réordonné ; les autres éléments gardent leur voisin
+  const communs = a=>a.map(x=>x.id).filter(id=>B.has(id) && L.has(id) && R.has(id)).join();
+  const icibouge = B.size>0 && communs(l)!==communs(b);
+  const ids = a=>[...new Set(a.map(x=>x.id))].filter(id=>res.has(id));
+  const ordre = ids(icibouge ? l : r), autre = ids(icibouge ? r : l), mis = new Set(ordre);
+  autre.forEach((id,i)=>{ if(mis.has(id)) return; ordre.splice(i ? ordre.indexOf(autre[i-1])+1 : 0, 0, id); mis.add(id); });
+  if(!ordre.length && FUS_REGLAGES.includes(nom)) return l;                   // jamais zéro magasin / rayon / catégorie
+  return ordre.map(id=>res.get(id));
+}
+function fusionner(base, loc, dist, envoi){
+  const b = base||{}, l = clone(loc), r = clone(dist), e = envoi||{};
+  const ctx = { notes:[], alias:{ stores:{}, shopCats:{}, todoCats:{}, rooms:{} } }, o = {};
+  const un = k=>{ const v = fusVal(b[k], l[k], r[k], e[k], k, '', ctx); if(v!==undefined) o[k] = v; };
+  FUS_REGLAGES.forEach(un);
+  // un magasin ou un rayon créé des deux côtés n'en fait plus qu'un : ses éléments suivent
+  const suivre = (liste, champ, al)=>(l[liste]||[]).forEach(x=>{ if(al[x[champ]]) x[champ] = al[x[champ]]; });
+  suivre('shop','store',ctx.alias.stores); suivre('shop','cat',ctx.alias.shopCats); suivre('todos','cat',ctx.alias.todoCats); suivre('cartons','room',ctx.alias.rooms);
+  new Set([...Object.keys(r), ...Object.keys(l)]).forEach(k=>{ if(!FUS_REGLAGES.includes(k) && k!=='debts') un(k); });
+  if(r.debts!==undefined) o.debts = r.debts;
+  return { etat: clone(o), notes: ctx.notes };
+}
+// recopie src DANS dst en gardant les mêmes objets : un écran ou un réglage ouvert continue de modifier le bon élément
+function adopter(dst, src){
+  if(Array.isArray(dst)){
+    const anciens = new Map(dst.filter(x=>x && x.id!=null).map(x=>[x.id,x]));
+    const nv = src.map(x=>{ const a = x && x.id!=null && anciens.get(x.id); if(!a) return x; anciens.delete(x.id); return adopter(a, x); });
+    dst.length = 0; nv.forEach(x=>dst.push(x)); return dst;
+  }
+  Object.keys(dst).forEach(k=>{ if(!(k in src)) delete dst[k]; });
+  Object.keys(src).forEach(k=>{
+    const a = dst[k], n = src[k];
+    if((Array.isArray(a) && Array.isArray(n)) || (fusObj(a) && fusObj(n))) adopter(a, n); else dst[k] = n;
+  });
+  return dst;
+}
+/* ============ FIN FUSION ============ */
+
+// dernier état commun avec le serveur (rattaché au compte) et dernier envoi pas encore confirmé
+function baseLire(){ try{ const b = JSON.parse(localStorage.getItem(BASE_KEY)); return b && b.uid===cloud.id ? b.data : null; }catch(e){ return null; } }
+function baseUid(){ try{ return JSON.parse(localStorage.getItem(BASE_KEY)).uid; }catch(e){ return null; } }
+function envoiLire(){ try{ return JSON.parse(localStorage.getItem(ENVOI_KEY)); }catch(e){ return null; } }
+function poserBase(data, hash, rev){
+  try{ localStorage.setItem(BASE_KEY, JSON.stringify({uid:cloud.id, data})); }
+  catch(e){ localStorage.removeItem(BASE_KEY); console.warn('base de synchro : stockage plein', e); }  // la fusion se fera alors par réunion
+  setSyncMeta({hash, rev: rev==null?null:rev});
+}
+// on n'applique rien pendant qu'une fiche est ouverte ou qu'un doigt / la souris est en train d'agir
+let doigtT = 0;   // heure du dernier mouvement appuyé (expire seul si le navigateur oublie de signaler le relâchement)
+document.addEventListener('pointerdown', ()=>{ doigtT = Date.now(); }, true);
+document.addEventListener('pointermove', ()=>{ if(doigtT) doigtT = Date.now(); }, true);
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t, ()=>{ doigtT = 0; }, true));
+function doigt(){ return doigtT>0 && Date.now()-doigtT<8000; }
+function occupe(){ return !!editState || doigt(); }
+let attenteT = null;
+function reporterPull(){ clearTimeout(attenteT); attenteT = setTimeout(cloudPull, 700); }
+
+// redessine l'écran après une synchro sans gêner une saisie : curseur et texte pas encore ajouté sont conservés
+let frappe = 0, peindreT = null;
+document.addEventListener('input', ()=>{ frappe = Date.now(); }, true);
+function champSaisi(){ const a = document.activeElement; return a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.closest('.view, #setList') ? a : null; }
+function cleChamp(a){
+  if(a.id) return '#'+a.id;
+  const row = a.closest('.set-row'); if(row) return null;
+  for(const n of ['data-fr','data-en','data-additem']) if(a.hasAttribute(n)) return '['+n+'="'+a.getAttribute(n)+'"]';
+  return null;
+}
+function repeindre(){
+  clearTimeout(peindreT);
+  const a = champSaisi();
+  if(doigt() || (a && (Date.now()-frappe<2500 || matchMedia('(pointer:coarse)').matches))){ peindreT = setTimeout(repeindre, 500); return; }
+  const cle = a && cleChamp(a), pos = a && a.selectionStart;
+  const rang = a && a.closest('.set-row'), cat = rang && catsFor(setSeg)[+rang.dataset.i];
+  const brouillons = [...document.querySelectorAll('#mnAdd,[data-additem]')].filter(x=>x.value).map(x=>[cleChamp(x), x.value]);
+  applyModules(); paint();
+  if(setSheet.classList.contains('open')) renderSettingsList();
+  brouillons.forEach(([c,v])=>{ const x = document.querySelector(c); if(x) x.value = v; });
+  let n = cle && document.querySelector(cle);
+  if(cat){ const l = document.querySelectorAll('#setList .set-row')[catsFor(setSeg).indexOf(cat)]; n = l && l.querySelector(a.hasAttribute('data-emo')?'[data-emo]':'[data-name]'); }
+  if(n && n!==document.activeElement){ n.focus({preventScroll:true}); try{ n.setSelectionRange(pos,pos); }catch(e){} }
+}
+
+/* ----- copies de secours : résumé et différences ----- */
 function stateSummary(d){
   const n = (k, mot)=>{ const x = (d[k]||[]).length; return x+' '+mot+(x>1?'s':''); };
   return n('todos','tâche')+' · '+n('shop','course')+' · '+n('films','film');
 }
-function enterConflict(remote, rev, rh){
-  cloud.conflict = {remote, rev, rh}; clearTimeout(cloudTimer); clearTimeout(retryT);
-  setSyncState(); renderConflict();
-}
-// remboursements présents dans a mais absents (ou différents) dans b
-function repayDiff(a, b){
-  const A = repaySet(a), B = repaySet(b);
-  return Object.keys(A).filter(k=>!B[k] || B[k].amount!==A[k].amount || B[k].date!==A[k].date).map(k=>A[k]);
-}
-function fmtRepay(r){ return fmtMoney(r.amount, r.cur)+' de '+esc(r.who)+' ('+frDate(r.date)+')'; }
 // éléments (tâches, courses, films) présents dans a mais absents de b (comparés par identifiant)
 function itemDiff(a, b){
   const lab = {todos:'✅', shop:'🛒', films:'🎬'}, out = [];
@@ -4075,37 +4244,6 @@ function itemDiff(a, b){
     ((a&&a[k])||[]).filter(x=>!ids.has(x.id)).forEach(x=>out.push(lab[k]+' '+esc(String(x.txt||x.who||'—').slice(0,40))));
   });
   return out;
-}
-function renderConflict(){
-  const bar = document.getElementById('conflictBar'), c = cloud.conflict;
-  if(!c){ bar.classList.remove('show'); bar.innerHTML=''; return; }
-  const onlyLoc = repayDiff(S, c.remote), onlyRem = repayDiff(c.remote, S);
-  const lst = (arr, where)=> arr.length ? `<div class="cf-list">Remboursements seulement ${where} (${arr.length}) :<br>${arr.map(fmtRepay).join('<br>')}</div>` : '';
-  const elts = (arr, where)=> arr.length ? `<div class="cf-list">Seulement ${where} : ${arr.slice(0,4).join(' · ')}${arr.length>4?' … (+'+(arr.length-4)+')':''}</div>` : '';
-  const lost = (arr)=> arr.length ? `<br><span class="cf-lost">${arr.length} remboursement${arr.length>1?'s':''} écarté${arr.length>1?'s':''}</span> (copie de secours dans ⚙️ Réglages)` : `<br>Aucun remboursement écarté.`;
-  bar.innerHTML = `⚠️ <b>Conflit de synchronisation</b> : tes listes ont aussi changé sur un autre appareil pendant que celui-ci avait des modifications non envoyées. Rien n'a été fusionné ni écrasé.
-    <small>Cet appareil : ${stateSummary(S)}${lst(onlyLoc,'ici')}${elts(itemDiff(S, c.remote),'ici')}</small>
-    <small>Autre appareil : ${stateSummary(c.remote)}${lst(onlyRem,'là-bas')}${elts(itemDiff(c.remote, S),'là-bas')}</small>
-    <div class="cb-btns">
-      <button id="cfLocal">📱 Garder la version de cet appareil<small>L'autre version est remplacée sur le serveur.${lost(onlyRem)}</small></button>
-      <button id="cfRemote">☁️ Garder la version de l'autre appareil<small>Tes modifications d'ici sont remplacées.${lost(onlyLoc)}</small></button>
-    </div>`;
-  bar.classList.add('show');
-  document.getElementById('cfLocal').onclick = ()=>resolveConflict(true);
-  document.getElementById('cfRemote').onclick = ()=>resolveConflict(false);
-}
-function resolveConflict(keepLocal){
-  const c = cloud.conflict; if(!c) return;
-  const lost = keepLocal ? repayDiff(c.remote, S) : repayDiff(S, c.remote);
-  const lostTxt = lost.length ? '\n\n'+lost.length+' remboursement'+(lost.length>1?'s':'')+' de l\'autre version ser'+(lost.length>1?'ont':'a')+' écarté'+(lost.length>1?'s':'')+' (copie de secours gardée) :\n'+lost.map(r=>'• '+fmtMoney(r.amount, r.cur)+' de '+r.who+' ('+frDate(r.date)+')').join('\n') : '';
-  if(!confirm((keepLocal ? 'Garder la version de cet appareil et remplacer l\'autre ?' : 'Garder la version de l\'autre appareil et remplacer celle-ci ?')+lostTxt)) return;
-  const discarded = keepLocal ? c.remote : S;
-  if(!backupState(discarded, keepLocal ? 'conflit : version de l\'autre appareil écartée' : 'conflit : version de cet appareil écartée')
-     && !confirm('⚠️ Le téléphone n\'a plus de place pour garder la copie de secours. Continuer quand même ?')) return;
-  cloud.conflict = null; renderConflict();
-  const msg = lost.length ? ' · '+lost.length+' remboursement'+(lost.length>1?'s':'')+' écarté'+(lost.length>1?'s':'')+', copie dans ⚙️ Réglages' : '';
-  if(keepLocal){ setSyncMeta({hash:c.rh, rev:c.rev}); markPending(); cloudPush(); toast('📱 Version de cet appareil conservée'+msg, 5000); }
-  else { applyRemote(c.remote, c.rev, c.rh); toast('☁️ Version de l\'autre appareil conservée'+msg, 5000); }
 }
 /* ----- copies de secours : consultables et restaurables (Réglages) ----- */
 function backupList(){ try{ return JSON.parse(localStorage.getItem('zeste_backups')||'[]'); }catch(e){ return []; } }
@@ -4133,18 +4271,16 @@ function renderBackups(){
 }
 function restoreBackup(i){
   const b = backupList()[i]; if(!b || !hasContent(b.data)) return;
-  if(cloud.conflict){ toast('⚠️ Règle d\'abord le conflit de synchronisation'); return; }
   if(!confirm('Restaurer cette copie ('+stateSummary(b.data)+') ?\n\nElle remplace TOUTES tes listes actuelles, sur tous tes appareils. La version actuelle est gardée en copie de secours.')) return;
   if(!backupState(S, 'version remplacée par une restauration') && !confirm('⚠️ Pas de place pour garder la version actuelle. Restaurer quand même ?')) return;
   S = clone(b.data); ensureShape(); save(); render(); renderBackups();
   toast('↩️ Copie restaurée', 3500);
 }
 document.getElementById('syncSt').onclick = ()=>{
-  if(cloud.conflict){ document.getElementById('conflictBar').scrollIntoView({behavior:'smooth', block:'center'}); return; }
   if(isPending() && cloud.on){ retryN = 0; toast('🔄 Nouvel essai d\'envoi…'); cloudPull(); return; }
   toast(isPending() ? 'Modifications en attente : connecte-toi pour les envoyer' : '✅ Tout est synchronisé');
 };
-window.addEventListener('online', ()=>{ setSyncState(); if(cloud.on && isPending()) { retryN=0; cloudPull(); } });
+window.addEventListener('online', ()=>{ setSyncState(); if(cloud.on){ retryN=0; cloudPull(); } });
 window.addEventListener('offline', ()=>setSyncState());
 // deux onglets ouverts sur le même appareil : l'autre onglet vient d'enregistrer → on reprend son état
 window.addEventListener('storage', e=>{

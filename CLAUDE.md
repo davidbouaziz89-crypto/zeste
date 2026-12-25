@@ -117,6 +117,11 @@ Environnement de TEST isolé sur le serveur (base, auth, API à part, données f
 `~/zeste-test` → https://zeste-test.srv.proformationplus.fr (pas de temps réel ni de fonctions serveur).
 `tests/sync/test-acces-reel.sh` y vérifie les refus d'accès entre deux comptes sur la vraie pile.
 
+**Synchro = fusion automatique** (`index.html`, bloc « FUSION AUTOMATIQUE », 25/12/2026) : plus aucun écran de conflit. Fusion à trois
+versions (dernier état commun gardé dans `zeste_base`, cet appareil, serveur), élément par élément puis champ par champ ; `save()` n'envoie
+rien si rien n'a changé. Tout nouvel élément de `S` doit avoir un `id`. Tests : `node --test tests/sync/fusion.test.mjs` et
+`tests/sync/deux-appareils.mjs` (vraie appli, Chrome + WebKit iPhone, serveur d'essai).
+
 ⚠️ La synchro n'utilise plus de canal temps réel (l'ancien canal `zeste-user-<uid>` était public) :
 n'en réintroduis jamais un sans canal privé autorisé côté serveur.
 
